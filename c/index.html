@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control Ecosistema — Gabriel Genri</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter (Geist fallback), JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090b',
+              900: '#101014',
+              850: '#16161c',
+              800: '#1e1e26',
+              700: '#2b2b36',
+            },
+            paper: {
+              50: '#fafafa',
+              100: '#f4f4f5',
+              200: '#e4e4e7',
+              300: '#d4d4d8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Reglas base, variables táctico-editoriales y animaciones */
+    :root {
+      --grid-color: rgba(24, 24, 27, 0.05);
+      --scanline-opacity: 0.02;
+    }
+
+    html.dark {
+      --grid-color: rgba(255, 255, 255, 0.035);
+      --scanline-opacity: 0.04;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 32px 32px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Animaciones @keyframes */
+    @keyframes pulseBeacon {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.45);
+        opacity: 0.45;
+      }
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes toastSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes spinFast {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .beacon-ring {
+      animation: pulseBeacon 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .card-animate {
+      animation: cardEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .toast-enter {
+      animation: toastSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .spin-icon {
+      animation: spinFast 0.8s linear infinite;
+    }
+
+    /* Scrollbar refinado */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(113, 113, 122, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(113, 113, 122, 0.55);
+    }
+
+    /* Tooltip táctico */
+    .tooltip-container {
+      position: relative;
+    }
+    .tooltip-container .tooltip-text {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      transform: translateY(4px);
+    }
+    .tooltip-container:hover .tooltip-text,
+    .tooltip-container:focus-within .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-paper-50 text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-400 flex flex-col">
+
+  <!-- Barra superior de telemetría / sistema -->
+  <div class="border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-obsidian-900/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+      <!-- Identidad del sistema -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center font-mono font-bold text-sm shadow-sm shrink-0">
+          GG
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold tracking-tight text-sm sm:text-base truncate">
+              CONTROL // ECOSISTEMA
+            </span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              v2.4 · ONLINE
+            </span>
+          </div>
+          <p class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 truncate hidden xs:block">
+            gabrielgenri · lanzador táctico-editorial
+          </p>
+        </div>
+      </div>
+
+      <!-- Acciones globales -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Botón Importar desde GitHub -->
+        <button
+          id="btn-open-github-import"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors"
+          title="Autocompletar módulo desde un repositorio público de GitHub"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span class="hidden sm:inline">Importar repo</span>
+        </button>
+
+        <!-- Botón Nuevo Módulo -->
+        <button
+          id="btn-open-create"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 shadow-sm transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Nuevo módulo</span>
+        </button>
+
+        <!-- Selector Tema Claro / Oscuro -->
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          aria-label="Alternar tema claro u oscuro"
+          class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-850 hover:bg-zinc-100 dark:hover:bg-obsidian-800 text-zinc-700 dark:text-zinc-300 transition-colors"
+          title="Alternar modo claro / oscuro"
+        >
+          <!-- Icono Sol (visible en modo oscuro) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <!-- Icono Luna (visible en modo claro) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <!-- Encabezado Editorial + Métricas Rápidas -->
+    <header class="mb-8 pb-8 border-b border-zinc-200 dark:border-zinc-800/90">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Índice Maestro · Proyectos &amp; Repositorios
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white leading-tight">
+            Ecosistema Digital de Gabriel Genri
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Centro de control y lanzador unificado para despliegues activos en GitHub Pages y repositorios de código fuente. Supervisión de disponibilidad en tiempo real, ordenación modular y gestión editable.
+          </p>
+        </div>
+
+        <!-- Panel de Telemetría / Resumen -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+          <div class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
+            <div class="text-[11px] font-mono uppercase text-zinc-500 dark:text-zinc-400">Módulos</div>
+            <div id="stat-total" class="font-display text-xl sm:text-2xl font-bold mt-0.5">9</div>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
+            <div class="text-[11px] font-mono uppercase text-emerald-600 dark:text-emerald-400">Web en vivo</div>
+            <div id="stat-live" class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-emerald-600 dark:text-emerald-400">8</div>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
+            <div class="text-[11px] font-mono uppercase text-indigo-600 dark:text-indigo-400">Solo código</div>
+            <div id="stat-code" class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-indigo-600 dark:text-indigo-400">1</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra de Controles: Búsqueda, Filtros y Verificación de Salud -->
+    <section aria-label="Controles de filtrado y verificación" class="mb-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <!-- Búsqueda insensible a tildes -->
+      <div class="relative flex-1 max-w-md">
+        <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar proyecto, stack o descripción (ej. Escuchame)..."
+          class="w-full pl-10 pr-4 py-2 rounded-xl text-sm bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
+        />
+      </div>
+
+      <!-- Filtros por Tipo de Acceso y Categoría + Botón Ping -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Filtro tipo de acceso -->
+        <div class="inline-flex p-1 rounded-xl bg-zinc-200/70 dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium" role="group" aria-label="Filtrar por tipo de acceso">
+          <button type="button" data-access-filter="all" class="access-filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-obsidian-800 text-zinc-900 dark:text-white shadow-sm transition-all">
+            Todos
+          </button>
+          <button type="button" data-access-filter="dual" class="access-filter-btn px-2.5 py-1 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all">
+            Dual
+          </button>
+          <button type="button" data-access-filter="live" class="access-filter-btn px-2.5 py-1 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all">
+            Web en vivo
+          </button>
+          <button type="button" data-access-filter="code" class="access-filter-btn px-2.5 py-1 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all">
+            Código
+          </button>
+        </div>
+
+        <!-- Selector Categoría -->
+        <select
+          id="category-filter"
+          aria-label="Filtrar por categoría"
+          class="px-3 py-2 rounded-xl text-xs font-medium bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+        >
+          <option value="all">Todas las categorías</option>
+          <option value="Ecosistema">Ecosistema</option>
+          <option value="Periodismo &amp; Media">Periodismo &amp; Media</option>
+          <option value="Serie Madre">Serie Madre</option>
+          <option value="Utilidades &amp; Audio">Utilidades &amp; Audio</option>
+          <option value="Monitoreo &amp; Datos">Monitoreo &amp; Datos</option>
+        </select>
+
+        <!-- Botón Comprobar Salud de Enlaces (/api/projects/health) -->
+        <button
+          id="btn-check-health"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-obsidian-900 hover:bg-zinc-100 dark:hover:bg-obsidian-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 transition-colors"
+          title="Ejecutar comprobación HTTP en vivo sobre todas las live_url"
+        >
+          <svg id="health-refresh-icon" class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span>Ping enlaces</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Barra de estado de última verificación -->
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Sitio en vivo</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          <span>Repositorio código</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span>Sin respuesta</span>
+        </span>
+      </div>
+      <div id="health-status-summary">
+        Verificando disponibilidad de enlaces...
+      </div>
+    </div>
+
+    <!-- Cuadrícula de Módulos (1 a 3 columnas) -->
+    <section id="projects-grid" aria-label="Módulos del ecosistema" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Renderizado dinámico mediante JS -->
+    </section>
+
+    <!-- Estado vacío cuando la búsqueda/filtro no arroja resultados -->
+    <div id="empty-state" class="hidden py-16 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-white/50 dark:bg-obsidian-900/40">
+      <p class="font-display text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+        No se encontraron módulos coincidentes
+      </p>
+      <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+        Intenta limpiar los filtros o ajusta los términos de búsqueda.
+      </p>
+      <button
+        id="btn-reset-filters"
+        type="button"
+        class="mt-4 px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:opacity-90 transition-opacity"
+      >
+        Restablecer filtros
+      </button>
+    </div>
+  </main>
+
+  <!-- Pie de página con tarjeta de perfil GitHub (22 repositorios) -->
+  <footer class="mt-12 border-t border-zinc-200 dark:border-zinc-800/90 bg-white/70 dark:bg-obsidian-900/70 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-paper-100/70 dark:bg-obsidian-850/90 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-display font-bold text-base sm:text-lg text-zinc-900 dark:text-white">
+                Perfil de GitHub · @gabrielgenri
+              </h2>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                22 repositorios públicos
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+              Explora el archivo completo de código fuente, experimentos, herramientas editoriales y prototipos en GitHub.
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="https://github.com/gabrielgenri"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 transition-colors shrink-0 shadow-sm"
+        >
+          <span>Ver los 22 repositorios</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-500">
+        <span>CONTROL // ECOSISTEMA · Lanzador centralizado sin dependencias externas</span>
+        <button id="btn-restore-defaults" type="button" class="hover:text-zinc-800 dark:hover:text-zinc-300 underline underline-offset-4 transition-colors">
+          Restaurar los 9 módulos base
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Crear / Editar Módulo -->
+  <div id="modal-project" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <h3 id="modal-project-title" class="font-display font-bold text-lg">Nuevo módulo</h3>
+        <button id="btn-close-project-modal" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-obsidian-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-project" class="p-6 space-y-4">
+        <input type="hidden" id="field-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="field-title" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+              Título del proyecto *
+            </label>
+            <input
+              id="field-title"
+              type="text"
+              required
+              placeholder="Ej. Vientos"
+              class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            />
+          </div>
+
+          <div>
+            <label for="field-category" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+              Categoría
+            </label>
+            <select
+              id="field-category"
+              class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            >
+              <option value="Ecosistema">Ecosistema</option>
+              <option value="Periodismo &amp; Media">Periodismo &amp; Media</option>
+              <option value="Serie Madre">Serie Madre</option>
+              <option value="Utilidades &amp; Audio">Utilidades &amp; Audio</option>
+              <option value="Monitoreo &amp; Datos">Monitoreo &amp; Datos</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="field-description" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+            Breve descripción *
+          </label>
+          <textarea
+            id="field-description"
+            rows="2"
+            required
+            placeholder="Describe el propósito editorial o técnico del módulo..."
+            class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="field-live-url" class="block text-xs font-mono uppercase text-emerald-600 dark:text-emerald-400 mb-1.5">
+            URL Web en vivo (live_url — opcional)
+          </label>
+          <input
+            id="field-live-url"
+            type="url"
+            placeholder="https://gabrielgenri.github.io/proyecto/"
+            class="w-full px-3.5 py-2 rounded-xl text-sm font-mono bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+          />
+        </div>
+
+        <div>
+          <label for="field-repo-url" class="block text-xs font-mono uppercase text-indigo-600 dark:text-indigo-400 mb-1.5">
+            URL Repositorio GitHub (repo_url — opcional)
+          </label>
+          <input
+            id="field-repo-url"
+            type="url"
+            placeholder="https://github.com/gabrielgenri/proyecto"
+            class="w-full px-3.5 py-2 rounded-xl text-sm font-mono bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="field-stack" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+              Etiqueta técnica / Stack
+            </label>
+            <input
+              id="field-stack"
+              type="text"
+              placeholder="HTML · JS · GitHub Pages"
+              class="w-full px-3.5 py-2 rounded-xl text-sm font-mono bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            />
+          </div>
+
+          <div>
+            <label for="field-primary" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+              Acción principal
+            </label>
+            <select
+              id="field-primary"
+              class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            >
+              <option value="auto">Automática (Web si existe)</option>
+              <option value="live">Abrir sitio web</option>
+              <option value="code">Ver código fuente</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            id="btn-cancel-project-modal"
+            class="px-4 py-2 rounded-xl text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:opacity-90 transition-opacity"
+          >
+            Guardar módulo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Importar desde GitHub -->
+  <div id="modal-github" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          <h3 class="font-display font-bold text-lg">Importar desde GitHub</h3>
+        </div>
+        <button id="btn-close-github-modal" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-obsidian-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-github-import" class="p-6 space-y-4">
+        <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Introduce la URL de un repositorio público de GitHub (o <code class="font-mono text-indigo-500">usuario/repo</code>). Se obtendrán automáticamente el nombre, descripción, lenguaje y la URL de GitHub Pages si está publicada.
+        </p>
+
+        <div>
+          <label for="github-url-input" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+            URL o slug del repositorio
+          </label>
+          <input
+            id="github-url-input"
+            type="text"
+            required
+            placeholder="https://github.com/gabrielgenri/Vientos"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+          />
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <button type="button" class="quick-repo-pill text-[11px] font-mono px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-obsidian-850 hover:bg-indigo-500/15 text-zinc-600 dark:text-zinc-400 hover:text-indigo-400 transition-colors" data-repo="https://github.com/gabrielgenri/Vientos">
+              gabrielgenri/Vientos
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            id="btn-cancel-github-modal"
+            class="px-4 py-2 rounded-xl text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors"
+          >
+            Cancelar
+          </button>
+          <button
+            id="btn-submit-github"
+            type="submit"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
+          >
+            <span>Consultar y rellenar</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirmación de Eliminación (sin usar confirm()) -->
+  <div id="modal-delete" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-6">
+      <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white">Eliminar módulo</h3>
+      <p id="delete-modal-text" class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        ¿Estás seguro de que deseas eliminar este módulo del lanzador?
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button
+          id="btn-cancel-delete"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors"
+        >
+          Cancelar
+        </button>
+        <button
+          id="btn-confirm-delete"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-medium bg-rose-600 hover:bg-rose-500 text-white transition-colors"
+        >
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast (estilo Sonner) -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script>
+    /**
+     * CENTRO DE CONTROL // ECOSISTEMA GABRIEL GENRI
+     * Arquitectura SPA autónoma con soporte de sincronización opcional con API REST (/api/projects)
+     * y respaldo resiliente en localStorage.
+     */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'gg_control_ecosistema_v2';
+      const THEME_KEY = 'gg_control_theme';
+      const API_BASE = '/api';
+
+      // Los 9 módulos preconfigurados con las URL verificadas de GitHub Pages y repositorios
+      const DEFAULT_PROJECTS = [
+        {
+          id: 'mod-ecosistema',
+          title: 'Ecosistema',
+          description: 'Portal articulador y mapa interactivo de proyectos, plataformas editoriales y desarrollos tecnológicos.',
+          category: 'Ecosistema',
+          live_url: 'https://gabrielgenri.github.io/Ecosistema/',
+          repo_url: 'https://github.com/gabrielgenri/Ecosistema',
+          stack: 'Portal · Arquitectura Web',
+          primary_action: 'live'
+        },
+        {
+          id: 'mod-el-independiente',
+          title: 'El Independiente',
+          description: 'Edición digital, cobertura periodística y arquitectura de lectura enfocada en claridad editorial.',
+          category: 'Periodismo & Media',
+          live_url: 'https://gabrielgenri.github.io/El-Independiente/',
+          repo_url: 'https://github.com/gabrielgenri/El-Independiente',
+          stack: 'Editorial · Frontend',
+          primary_action: 'live'
+        },
+        {
+          id: 'mod-madre-v1',
+          title: 'Madre v1',
+          description: 'Primera iteración funcional del sistema base Madre: estructura modular y despliegue inicial.',
+          category: 'Serie Madre',
+          live_url: 'https://gabrielgenri.github.io/Madre-v1/',
+          repo_url: 'https://github.com/gabrielgenri/Madre-v1',
+          stack: 'Core v1 · Web App',
+          primary_action: 'live'
+        },
+        {
+          id: 'mod-madre-v2',
+          title: 'Madre v2',
+          description: 'Segunda generación de Madre con mejoras en flujo de datos, interfaz adaptativa y rendimiento.',
+          category: 'Serie Madre',
+          live_url: 'https://gabrielgenri.github.io/Madre-v2/',
+          repo_url: 'https://github.com/gabrielgenri/Madre-v2',
+          stack: 'Core v2 · Iteración',
+          primary_action: 'live'
+        },
+        {
+          id: 'mod-madre-v3',
+          title: 'Madre v3',
+          description: 'Evolución arquitectónica de tercera generación en desarrollo activo directamente en repositorio.',
+          category: 'Serie Madre',
+          live_url: '',
+          repo_url: 'https://github.com/gabrielgenri/Madre-v3',
+          stack: 'Repositorio · Core v3',
+          primary_action: 'code'
+        },
+        {
+          id: 'mod-escuchame',
+          title: 'Escúchame',
+          description: 'Herramienta web orientada a accesibilidad sonora, lectura asistida y síntesis de voz en navegador.',
+          category: 'Utilidades & Audio',
+          live_url: 'https://gabrielgenri.github.io/Escuchame/',
+          repo_url: 'https://github.com/gabrielgenri/Escuchame',
+          stack: 'Web Speech · Audio',
+          primary_action: 'live'
+        },
+        {
+          id: 'mod-rssv4',
+          title: 'RSSv4',
+          description: 'Agregador y lector táctico de fuentes RSS de cuarta versión para seguimiento informativo sin ruido.',
+          category: 'Periodismo & Media',
+          live_url: 'https://gabrielgenri.github.io/RSSv4/',
+          repo_url: 'https://github.com/gabrielgenri/RSSv4',
+          stack: 'Feeds · Parser XML/JSON',
+          primary_action: 'live'
+        },
+        {
+          id: 'mod-monitor',
+          title: 'Monitor',
+          description: 'Tablero de observación, métricas y seguimiento operativo de variables y fuentes en tiempo real.',
+          category: 'Monitoreo & Datos',
+          live_url: 'https://gabrielgenri.github.io/Monitor/',
+          repo_url: 'https://github.com/gabrielgenri/Monitor',
+          stack: 'Dashboard · Telemetría',
+          primary_action: 'live'
+        },
+        {
+          id: 'mod-ei-madre-v1',
+          title: 'El Independiente — Madre v1',
+          description: 'Integración editorial que acopla la identidad de El Independiente sobre el motor estructural Madre v1.',
+          category: 'Periodismo & Media',
+          live_url: 'https://gabrielgenri.github.io/El-Independiente-Madre-v1/',
+          repo_url: 'https://github.com/gabrielgenri/El-Independiente-Madre-v1',
+          stack: 'Integración · Editorial',
+          primary_action: 'live'
+        }
+      ];
+
+      // Estado global de la aplicación
+      const state = {
+        projects: [],
+        healthMap: {}, // { [id]: { status: 'ok' | 'error' | 'checking' | 'none', code: number|string, latency: number } }
+        searchQuery: '',
+        accessFilter: 'all', // 'all' | 'dual' | 'live' | 'code'
+        categoryFilter: 'all',
+        isReordering: false,
+        deleteTargetId: null,
+        backendAvailable: false
+      };
+
+      // Utilidades
+      function normalizeText(str) {
+        return (str || '')
+          .toString()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+      }
+
+      function getAccessType(project) {
+        const hasLive = Boolean(project.live_url && project.live_url.trim());
+        const hasRepo = Boolean(project.repo_url && project.repo_url.trim());
+        if (hasLive && hasRepo) return 'dual';
+        if (hasLive) return 'live';
+        return 'code';
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const colors = {
+          success: 'border-emerald-500/40 bg-white dark:bg-obsidian-900 text-zinc-900 dark:text-zinc-100',
+          error: 'border-rose-500/40 bg-white dark:bg-obsidian-900 text-zinc-900 dark:text-zinc-100',
+          info: 'border-zinc-300 dark:border-zinc-700 bg-white dark:bg-obsidian-900 text-zinc-900 dark:text-zinc-100'
+        };
+        const dotColors = {
+          success: 'bg-emerald-500',
+          error: 'bg-rose-500',
+          info: 'bg-indigo-500'
+        };
+
+        toast.className = `toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs font-medium ${colors[type] || colors.info}`;
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full shrink-0 ${dotColors[type] || dotColors.info}"></span>
+          <span class="flex-1">${escapeHtml(message)}</span>
+        `;
+
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.2s ease';
+          setTimeout(() => toast.remove(), 220);
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str || '';
+        return div.innerHTML;
+      }
+
+      // Persistencia híbrida (API backend con fallback automático a localStorage)
+      async function loadProjects() {
+        try {
+          const res = await fetch(`${API_BASE}/projects`, { headers: { Accept: 'application/json' } });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+              state.projects = data;
+              state.backendAvailable = true;
+              saveToLocal();
+              return;
+            }
+          }
+        } catch (_) {
+          state.backendAvailable = false;
+        }
+
+        // Fallback localStorage
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              state.projects = parsed;
+              return;
+            }
+          }
+        } catch (_) {
+          // Ignorar error de parseo
+        }
+
+        state.projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+        saveToLocal();
+      }
+
+      function saveToLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.projects));
+        } catch (_) {
+          // Ignorar cuota excedida
+        }
+      }
+
+      // Verificación de salud de enlaces (GET /api/projects/health + fallback navegador)
+      async function checkAllLinksHealth(notify = false) {
+        const refreshIcon = document.getElementById('health-refresh-icon');
+        const summaryEl = document.getElementById('health-status-summary');
+        if (refreshIcon) refreshIcon.classList.add('spin-icon');
+        if (summaryEl) summaryEl.textContent = 'Comprobando disponibilidad HTTP...';
+
+        const liveProjects = state.projects.filter((p) => p.live_url && p.live_url.trim());
+        liveProjects.forEach((p) => {
+          state.healthMap[p.id] = { status: 'checking', code: '...', latency: null };
+        });
+        renderProjects();
+
+        let usedBackend = false;
+        try {
+          const res = await fetch(`${API_BASE}/projects/health`, { headers: { Accept: 'application/json' } });
+          if (res.ok) {
+            const payload = await res.json();
+            const results = Array.isArray(payload) ? payload : payload.results || [];
+            if (results.length > 0) {
+              usedBackend = true;
+              results.forEach((item) => {
+                const pid = item.id || item.project_id;
+                if (pid) {
+                  state.healthMap[pid] = {
+                    status: item.ok || (item.status_code >= 200 && item.status_code < 400) ? 'ok' : 'error',
+                    code: item.status_code || (item.ok ? 200 : 'ERR'),
+                    latency: item.latency_ms || null
+                  };
+                }
+              });
+            }
+          }
+        } catch (_) {
+          usedBackend = false;
+        }
+
+        // Si no hay backend activo, realizar sondas ligeras desde el navegador (fetch no-cors)
+        if (!usedBackend) {
+          await Promise.all(
+            liveProjects.map(async (project) => {
+              const start = performance.now();
+              const controller = new AbortController();
+              const timeoutId = setTimeout(() => controller.abort(), 6500);
+              try {
+                await fetch(project.live_url, {
+                  method: 'HEAD',
+                  mode: 'no-cors',
+                  cache: 'no-store',
+                  signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+                const ms = Math.round(performance.now() - start);
+                state.healthMap[project.id] = {
+                  status: 'ok',
+                  code: '200 OK',
+                  latency: ms
+                };
+              } catch (err) {
+                clearTimeout(timeoutId);
+                state.healthMap[project.id] = {
+                  status: 'error',
+                  code: err.name === 'AbortError' ? 'TIMEOUT' : 'UNREACHABLE',
+                  latency: null
+                };
+              }
+            })
+          );
+        }
+
+        if (refreshIcon) refreshIcon.classList.remove('spin-icon');
+
+        const okCount = liveProjects.filter((p) => state.healthMap[p.id]?.status === 'ok').length;
+        const nowStr = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        if (summaryEl) {
+          summaryEl.textContent = `${okCount}/${liveProjects.length} enlaces operativos · Último ping ${nowStr}`;
+        }
+
+        renderProjects();
+        if (notify) {
+          showToast(`Verificación completada: ${okCount}/${liveProjects.length} sitios en vivo operativos`, 'success');
+        }
+      }
+
+      // Reordenación de módulos (subir/bajar + POST /api/projects/reorder)
+      async function moveProject(index, direction) {
+        if (state.isReordering) return;
+        const targetIndex = index + direction;
+        if (targetIndex < 0 || targetIndex >= state.projects.length) return;
+
+        state.isReordering = true;
+        const updated = [...state.projects];
+        const [moved] = updated.splice(index, 1);
+        updated.splice(targetIndex, 0, moved);
+        state.projects = updated;
+        saveToLocal();
+        renderProjects();
+
+        try {
+          await fetch(`${API_BASE}/projects/reorder`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ids: state.projects.map((p) => p.id) })
+          });
+        } catch (_) {
+          // Persistencia local garantizada
+        } finally {
+          state.isReordering = false;
+          renderProjects();
+          showToast(`Orden actualizado: "${moved.title}"`, 'info');
+        }
+      }
+
+      // Renderizado de métricas y tarjetas
+      function updateStats() {
+        const total = state.projects.length;
+        const live = state.projects.filter((p) => Boolean(p.live_url && p.live_url.trim())).length;
+        const codeOnly = total - live;
+
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-live').textContent = live;
+        document.getElementById('stat-code').textContent = codeOnly;
+      }
+
+      function getFilteredProjects() {
+        const query = normalizeText(state.searchQuery);
+
+        return state.projects.filter((project) => {
+          const access = getAccessType(project);
+          if (state.accessFilter !== 'all' && access !== state.accessFilter) {
+            return false;
+          }
+          if (state.categoryFilter !== 'all' && project.category !== state.categoryFilter) {
+            return false;
+          }
+          if (query) {
+            const haystack = normalizeText(
+              `${project.title} ${project.description} ${project.category} ${project.stack}`
+            );
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderProjects() {
+        updateStats();
+        const grid = document.getElementById('projects-grid');
+        const emptyState = document.getElementById('empty-state');
+        const filtered = getFilteredProjects();
+        const isFiltered =
+          Boolean(state.searchQuery.trim()) ||
+          state.accessFilter !== 'all' ||
+          state.categoryFilter !== 'all';
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        grid.innerHTML = filtered
+          .map((project, visualIdx) => {
+            const realIndex = state.projects.findIndex((p) => p.id === project.id);
+            const isFirst = realIndex === 0;
+            const isLast = realIndex === state.projects.length - 1;
+            const access = getAccessType(project);
+            const hasLive = Boolean(project.live_url && project.live_url.trim());
+            const hasRepo = Boolean(project.repo_url && project.repo_url.trim());
+            const health = state.healthMap[project.id] || { status: hasLive ? 'checking' : 'none', code: 'N/A' };
+
+            // Etiqueta de tipo de acceso
+            let accessBadge = '';
+            if (access === 'dual') {
+              accessBadge = `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Dual · Web + Código
+                </span>`;
+            } else if (access === 'live') {
+              accessBadge = `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Web en vivo
+                </span>`;
+            } else {
+              accessBadge = `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                  Código
+                </span>`;
+            }
+
+            // Indicador de salud HTTP (punto verde/rojo/gris con tooltip)
+            let healthDotHtml = '';
+            if (hasLive) {
+              const dotClass =
+                health.status === 'ok'
+                  ? 'bg-emerald-500'
+                  : health.status === 'error'
+                  ? 'bg-rose-500'
+                  : 'bg-zinc-400';
+              const ringHtml =
+                health.status === 'ok'
+                  ? '<span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>'
+                  : '';
+              const tooltipLabel =
+                health.status === 'ok'
+                  ? `HTTP ${health.code}${health.latency ? ` · ${health.latency}ms` : ''}`
+                  : health.status === 'error'
+                  ? `Estado: ${health.code}`
+                  : 'Comprobando enlace...';
+
+              healthDotHtml = `
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="${escapeHtml(tooltipLabel)}">
+                    ${ringHtml}
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 ${dotClass}"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    ${escapeHtml(tooltipLabel)}
+                  </span>
+                </div>
+              `;
+            }
+
+            // Botones de acción (distinguiendo Sitio en vivo vs Código fuente)
+            let actionButtonsHtml = '';
+            if (hasLive && hasRepo) {
+              actionButtonsHtml = `
+                <a
+                  href="${escapeHtml(project.live_url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </a>
+                <a
+                  href="${escapeHtml(project.repo_url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors"
+                  title="Ver repositorio en GitHub"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                  </svg>
+                  <span>Código</span>
+                </a>
+              `;
+            } else if (hasLive) {
+              actionButtonsHtml = `
+                <a
+                  href="${escapeHtml(project.live_url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio web</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </a>
+              `;
+            } else {
+              // Solo repositorio (ej. Madre v3)
+              actionButtonsHtml = `
+                <a
+                  href="${escapeHtml(project.repo_url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                  </svg>
+                  <span>Ver código</span>
+                </a>
+              `;
+            }
+
+            return `
+              <article
+                class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all"
+                style="animation-delay: ${Math.min(visualIdx * 35, 300)}ms"
+              >
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      ${accessBadge}
+                      ${healthDotHtml}
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button
+                        type="button"
+                        data-action="move-up"
+                        data-index="${realIndex}"
+                        ${isFirst || isFiltered || state.isReordering ? 'disabled' : ''}
+                        aria-label="Subir módulo"
+                        title="${isFiltered ? 'Desactiva los filtros para reordenar' : 'Subir posición'}"
+                        class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+                        </svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        data-action="move-down"
+                        data-index="${realIndex}"
+                        ${isLast || isFiltered || state.isReordering ? 'disabled' : ''}
+                        aria-label="Bajar módulo"
+                        title="${isFiltered ? 'Desactiva los filtros para reordenar' : 'Bajar posición'}"
+                        class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                        </svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        data-action="edit"
+                        data-id="${escapeHtml(project.id)}"
+                        aria-label="Editar módulo"
+                        title="Editar módulo"
+                        class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+                        </svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        data-action="delete"
+                        data-id="${escapeHtml(project.id)}"
+                        aria-label="Eliminar módulo"
+                        title="Eliminar módulo"
+                        class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      ${escapeHtml(project.category || 'Módulo')}
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      ${escapeHtml(project.title)}
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    ${escapeHtml(project.description)}
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>${escapeHtml(project.stack || 'GitHub')}</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      ${escapeHtml((project.live_url || project.repo_url || '').replace(/^https?:\/\//, ''))}
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    ${actionButtonsHtml}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // Gestión de Modales CRUD
+      function openProjectModal(project = null, prefill = null) {
+        const modal = document.getElementById('modal-project');
+        const titleEl = document.getElementById('modal-project-title');
+
+        document.getElementById('field-id').value = project ? project.id : '';
+        document.getElementById('field-title').value = project ? project.title : prefill?.title || '';
+        document.getElementById('field-category').value = project ? project.category : prefill?.category || 'Ecosistema';
+        document.getElementById('field-description').value = project ? project.description : prefill?.description || '';
+        document.getElementById('field-live-url').value = project ? project.live_url || '' : prefill?.live_url || '';
+        document.getElementById('field-repo-url').value = project ? project.repo_url || '' : prefill?.repo_url || '';
+        document.getElementById('field-stack').value = project ? project.stack || '' : prefill?.stack || '';
+        document.getElementById('field-primary').value = project ? project.primary_action || 'auto' : 'auto';
+
+        titleEl.textContent = project ? `Editar: ${project.title}` : prefill ? 'Nuevo módulo (importado)' : 'Nuevo módulo';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('field-title').focus();
+      }
+
+      function closeProjectModal() {
+        const modal = document.getElementById('modal-project');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      async function handleProjectSubmit(e) {
+        e.preventDefault();
+        const id = document.getElementById('field-id').value.trim();
+        const title = document.getElementById('field-title').value.trim();
+        const category = document.getElementById('field-category').value;
+        const description = document.getElementById('field-description').value.trim();
+        const live_url = document.getElementById('field-live-url').value.trim();
+        const repo_url = document.getElementById('field-repo-url').value.trim();
+        const stack = document.getElementById('field-stack').value.trim() || 'Web · GitHub';
+        const primary_action = document.getElementById('field-primary').value;
+
+        if (!live_url && !repo_url) {
+          showToast('Debes indicar al menos una URL (Web en vivo o Repositorio).', 'error');
+          return;
+        }
+
+        const payload = {
+          id: id || `mod-${Date.now()}`,
+          title,
+          category,
+          description,
+          live_url,
+          repo_url,
+          stack,
+          primary_action
+        };
+
+        if (id) {
+          // Actualizar existente
+          const idx = state.projects.findIndex((p) => p.id === id);
+          if (idx !== -1) {
+            state.projects[idx] = payload;
+          }
+          try {
+            await fetch(`${API_BASE}/projects/${encodeURIComponent(id)}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+          } catch (_) {}
+          showToast(`Módulo "${title}" actualizado`, 'success');
+        } else {
+          // Crear nuevo
+          state.projects.push(payload);
+          try {
+            await fetch(`${API_BASE}/projects`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+          } catch (_) {}
+          showToast(`Módulo "${title}" añadido al lanzador`, 'success');
+        }
+
+        saveToLocal();
+        closeProjectModal();
+        renderProjects();
+        if (live_url) {
+          checkAllLinksHealth(false);
+        }
+      }
+
+      // Flujo Importar desde GitHub (GET /api/github/repo + fallback API pública de GitHub)
+      function openGithubModal() {
+        const modal = document.getElementById('modal-github');
+        document.getElementById('github-url-input').value = '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('github-url-input').focus();
+      }
+
+      function closeGithubModal() {
+        const modal = document.getElementById('modal-github');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function parseGithubSlug(input) {
+        const clean = input.trim().replace(/\.git$/, '').replace(/\/$/, '');
+        const match = clean.match(/github\.com\/([^/]+)\/([^/]+)/i);
+        if (match) return { owner: match[1], repo: match[2] };
+        const parts = clean.split('/').filter(Boolean);
+        if (parts.length === 2) return { owner: parts[0], repo: parts[1] };
+        return null;
+      }
+
+      async function handleGithubImport(e) {
+        e.preventDefault();
+        const rawInput = document.getElementById('github-url-input').value;
+        const parsed = parseGithubSlug(rawInput);
+
+        if (!parsed) {
+          showToast('Formato inválido. Usa https://github.com/usuario/repositorio', 'error');
+          return;
+        }
+
+        const submitBtn = document.getElementById('btn-submit-github');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Consultando...';
+
+        try {
+          let repoData = null;
+
+          // 1. Intentar primero mediante el backend local (/api/github/repo)
+          try {
+            const backendRes = await fetch(
+              `${API_BASE}/github/repo?url=${encodeURIComponent(`https://github.com/${parsed.owner}/${parsed.repo}`)}`
+            );
+            if (backendRes.ok) {
+              repoData = await backendRes.json();
+            }
+          } catch (_) {}
+
+          // 2. Fallback directo a la API pública de GitHub
+          if (!repoData) {
+            const ghRes = await fetch(`https://api.github.com/repos/${parsed.owner}/${parsed.repo}`);
+            if (!ghRes.ok) {
+              throw new Error('No se encontró el repositorio público en GitHub');
+            }
+            const ghJson = await ghRes.json();
+            const detectedPagesUrl = ghJson.has_pages
+              ? ghJson.homepage || `https://${parsed.owner.toLowerCase()}.github.io/${ghJson.name}/`
+              : ghJson.homepage || '';
+
+            repoData = {
+              title: ghJson.name,
+              description: ghJson.description || `Repositorio ${ghJson.full_name} en GitHub.`,
+              repo_url: ghJson.html_url,
+              live_url: detectedPagesUrl,
+              stack: ghJson.language ? `${ghJson.language} · GitHub` : 'GitHub Repository',
+              category: 'Ecosistema'
+            };
+          }
+
+          closeGithubModal();
+          openProjectModal(null, repoData);
+          showToast(`Datos importados desde ${parsed.owner}/${parsed.repo}`, 'success');
+        } catch (err) {
+          showToast(err.message || 'Error al consultar GitHub', 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
+      }
+
+      // Eliminación con diálogo de confirmación
+      function openDeleteModal(projectId) {
+        const project = state.projects.find((p) => p.id === projectId);
+        if (!project) return;
+        state.deleteTargetId = projectId;
+        document.getElementById('delete-modal-text').textContent =
+          `¿Deseas eliminar "${project.title}" del panel de control? Esta acción no afecta al repositorio en GitHub.`;
+        const modal = document.getElementById('modal-delete');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeDeleteModal() {
+        state.deleteTargetId = null;
+        const modal = document.getElementById('modal-delete');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      async function confirmDelete() {
+        const id = state.deleteTargetId;
+        if (!id) return;
+        const removed = state.projects.find((p) => p.id === id);
+        state.projects = state.projects.filter((p) => p.id !== id);
+        saveToLocal();
+
+        try {
+          await fetch(`${API_BASE}/projects/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        } catch (_) {}
+
+        closeDeleteModal();
+        renderProjects();
+        if (removed) {
+          showToast(`Módulo "${removed.title}" eliminado`, 'info');
+        }
+      }
+
+      // Tema Claro / Oscuro (Oscuro por defecto)
+      function initTheme() {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      }
+
+      function toggleTheme() {
+        const html = document.documentElement;
+        const isDark = html.classList.toggle('dark');
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      }
+
+      // Inicialización y Event Listeners
+      document.addEventListener('DOMContentLoaded', async () => {
+        initTheme();
+        await loadProjects();
+        renderProjects();
+        checkAllLinksHealth(false);
+
+        // Tema
+        document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
+
+        // Búsqueda insensible a tildes
+        document.getElementById('search-input').addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderProjects();
+        });
+
+        // Filtros por tipo de acceso
+        document.querySelectorAll('.access-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.accessFilter = btn.dataset.accessFilter;
+            document.querySelectorAll('.access-filter-btn').forEach((b) => {
+              b.classList.remove('bg-white', 'dark:bg-obsidian-800', 'text-zinc-900', 'dark:text-white', 'shadow-sm');
+              b.classList.add('text-zinc-600', 'dark:text-zinc-400');
+            });
+            btn.classList.add('bg-white', 'dark:bg-obsidian-800', 'text-zinc-900', 'dark:text-white', 'shadow-sm');
+            btn.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+            renderProjects();
+          });
+        });
+
+        // Filtro por categoría
+        document.getElementById('category-filter').addEventListener('change', (e) => {
+          state.categoryFilter = e.target.value;
+          renderProjects();
+        });
+
+        // Restablecer filtros
+        document.getElementById('btn-reset-filters').addEventListener('click', () => {
+          state.searchQuery = '';
+          state.accessFilter = 'all';
+          state.categoryFilter = 'all';
+          document.getElementById('search-input').value = '';
+          document.getElementById('category-filter').value = 'all';
+          document.querySelector('[data-access-filter="all"]').click();
+        });
+
+        // Ping enlaces
+        document.getElementById('btn-check-health').addEventListener('click', () => {
+          checkAllLinksHealth(true);
+        });
+
+        // Delegación de eventos en tarjetas (Subir, Bajar, Editar, Eliminar)
+        document.getElementById('projects-grid').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+
+          if (action === 'move-up') {
+            moveProject(Number(btn.dataset.index), -1);
+          } else if (action === 'move-down') {
+            moveProject(Number(btn.dataset.index), 1);
+          } else if (action === 'edit') {
+            const proj = state.projects.find((p) => p.id === btn.dataset.id);
+            if (proj) openProjectModal(proj);
+          } else if (action === 'delete') {
+            openDeleteModal(btn.dataset.id);
+          }
+        });
+
+        // Modales Crear / Editar
+        document.getElementById('btn-open-create').addEventListener('click', () => openProjectModal());
+        document.getElementById('btn-close-project-modal').addEventListener('click', closeProjectModal);
+        document.getElementById('btn-cancel-project-modal').addEventListener('click', closeProjectModal);
+        document.getElementById('form-project').addEventListener('submit', handleProjectSubmit);
+
+        // Modal Importar GitHub
+        document.getElementById('btn-open-github-import').addEventListener('click', openGithubModal);
+        document.getElementById('btn-close-github-modal').addEventListener('click', closeGithubModal);
+        document.getElementById('btn-cancel-github-modal').addEventListener('click', closeGithubModal);
+        document.getElementById('form-github-import').addEventListener('submit', handleGithubImport);
+        document.querySelectorAll('.quick-repo-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            document.getElementById('github-url-input').value = pill.dataset.repo;
+          });
+        });
+
+        // Modal Eliminar
+        document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteModal);
+        document.getElementById('btn-confirm-delete').addEventListener('click', confirmDelete);
+
+        // Restaurar los 9 módulos base
+        document.getElementById('btn-restore-defaults').addEventListener('click', () => {
+          state.projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+          saveToLocal();
+          renderProjects();
+          checkAllLinksHealth(false);
+          showToast('Se han restaurado los 9 módulos preconfigurados', 'success');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
