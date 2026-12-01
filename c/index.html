@@ -247,7 +247,7 @@
         <!-- Panel de Telemetría / Resumen -->
         <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
           <div class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
-            <div class="text-[11px] font-mono uppercase text-zinc-500 dark:text-zinc-400">Módulos</div>
+            <div class="text-[11px] font-mono uppercase text-zinc-500 dark:text-zinc-400"></div>
             <div id="stat-total" class="font-display text-xl sm:text-2xl font-bold mt-0.5">9</div>
           </div>
           <div class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
@@ -346,9 +346,1689 @@
     </div>
 
     <!-- Cuadrícula de Módulos (1 a 3 columnas) -->
-    <section id="projects-grid" aria-label="Módulos del ecosistema" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+   <section id="projects-grid" aria-label="Módulos del ecosistema" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 0ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Dual · Web + Código
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 89ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 89ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="0" disabled="" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="0" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-ecosistema" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-ecosistema" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Ecosistema
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Ecosistema
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    Portal articulador y mapa interactivo de proyectos, plataformas editoriales y desarrollos tecnológicos.
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Portal · Arquitectura Web</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/Ecosistema/
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/Ecosistema/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/gabrielgenri/Ecosistema" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors" title="Ver repositorio en GitHub">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path>
+                  </svg>
+                  <span>Código</span>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 35ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Dual · Web + Código
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 89ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 89ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="1" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="1" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-el-independiente" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-el-independiente" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Periodismo &amp; Media
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      El Independiente
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    Edición digital, cobertura periodística y arquitectura de lectura enfocada en claridad editorial.
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Editorial · Frontend</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/elindependiente/
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/elindependiente/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/gabrielgenri/elindependiente" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors" title="Ver repositorio en GitHub">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path>
+                  </svg>
+                  <span>Código</span>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 70ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Dual · Web + Código
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 88ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 88ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="2" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="2" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-madre-v1" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-madre-v1" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Serie Madre
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Madre v1
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    Primera iteración funcional del sistema base Madre: estructura modular y despliegue inicial.
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Core v1 · Web App</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/Madre/
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/Madre/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/gabrielgenri/Madre" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors" title="Ver repositorio en GitHub">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path>
+                  </svg>
+                  <span>Código</span>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 105ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Dual · Web + Código
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 64ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 64ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="3" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="3" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-madre-v2" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-madre-v2" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Serie Madre
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Madre v2
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    Segunda generación de Madre con mejoras en flujo de datos, interfaz adaptativa y rendimiento.
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Core v2 · Iteración</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/madrev2/
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/madrev2/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/gabrielgenri/Madrev2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors" title="Ver repositorio en GitHub">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path>
+                  </svg>
+                  <span>Código</span>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 140ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Dual · Web + Código
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 88ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 88ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="4" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="4" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-madre-v3" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-madre-v3" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Serie Madre
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Madre v3
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    Evolución arquitectónica de tercera generación en desarrollo activo directamente en repositorio.
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Repositorio · Core v3</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/Madrev3/
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/Madrev3/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/gabrielgenri/Madrev3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors" title="Ver repositorio en GitHub">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path>
+                  </svg>
+                  <span>Código</span>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 175ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Dual · Web + Código
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 83ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 83ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="5" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="5" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-escuchame" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-escuchame" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Utilidades &amp; Audio
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Escúchame
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    Herramienta web orientada a accesibilidad sonora, lectura asistida y síntesis de voz en navegador.
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Web Speech · Audio</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/Escuchame/
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/Escuchame/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/gabrielgenri/Escuchame" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors" title="Ver repositorio en GitHub">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path>
+                  </svg>
+                  <span>Código</span>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 210ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Dual · Web + Código
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 65ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 65ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="6" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="6" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-rssv4" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-rssv4" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Periodismo &amp; Media
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      RSSv4
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    Agregador y lector táctico de fuentes RSS de cuarta versión para seguimiento informativo sin ruido.
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Feeds · Parser XML/JSON</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/RSSv4/
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/RSSv4/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/gabrielgenri/RSSv4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors" title="Ver repositorio en GitHub">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path>
+                  </svg>
+                  <span>Código</span>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 245ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Dual · Web + Código
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 64ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 64ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="7" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="7" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-monitor" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-monitor" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Monitoreo &amp; Datos
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Monitor 1
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    Tablero de observación, métricas y seguimiento operativo de variables y fuentes en tiempo real.
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Dashboard · Telemetría</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/Monitor/
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/Monitor/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/gabrielgenri/Monitor" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors" title="Ver repositorio en GitHub">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path>
+                  </svg>
+                  <span>Código</span>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 280ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Dual · Web + Código
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 85ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 85ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="8" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="8" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-ei-madre-v1" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-ei-madre-v1" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Periodismo &amp; Media
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      El Independiente — Madre v1
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    Integración editorial que acopla la identidad de El Independiente sobre el motor estructural Madre v1.
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Integración · Editorial</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/El-Independiente-Madre-v1/
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/El-Independiente-Madre-v1/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/gabrielgenri/El-Independiente-Madre-v1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors" title="Ver repositorio en GitHub">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path>
+                  </svg>
+                  <span>Código</span>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 300ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Web en vivo
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 105ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 105ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="9" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="9" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-1796160550956" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-1796160550956" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Periodismo &amp; Media
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Ecosistema
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    https://gabrielgenri.github.io/elindependiente/madre/design.html
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Web · GitHub</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/elindependiente/madre/design.html
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/elindependiente/madre/design.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio web</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 300ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Web en vivo
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 106ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 106ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="10" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="10" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-1796160603982" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-1796160603982" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Ecosistema
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Editor 1
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    https://gabrielgenri.github.io/elindependiente/madre/editor.html
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Web · GitHub</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/elindependiente/madre/editor.html
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/elindependiente/madre/editor.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio web</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 300ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Dual · Web + Código
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 100ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 100ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="11" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="11" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-1796160668544" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-1796160668544" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Ecosistema
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      m
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    desarrollo modular
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>TypeScript · GitHub</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/m/
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/m/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/gabrielgenri/m" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors" title="Ver repositorio en GitHub">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"></path>
+                  </svg>
+                  <span>Código</span>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 300ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Web en vivo
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 105ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 105ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="12" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="12" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-1796162043278" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-1796162043278" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Ecosistema
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      HELP
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    https://gabrielgenri.github.io/madre/help/
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Web · GitHub</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/madre/help/
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/madre/help/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio web</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 300ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Web en vivo
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 105ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 105ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="13" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="13" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-1796162165531" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-1796162165531" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Ecosistema
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Code
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    https://gabrielgenri.github.io/madre/help/code.html
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Web · GitHub</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/madre/help/code.html
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/madre/help/code.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio web</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 300ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Web en vivo
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 105ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 105ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="14" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="14" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-1796162346352" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-1796162346352" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Ecosistema
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Diseño
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    https://gabrielgenri.github.io/madrev2/diseno/design.html
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Web · GitHub</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/madrev2/diseno/design.html
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/madrev2/diseno/design.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio web</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 300ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Web en vivo
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 105ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 105ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="15" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="15" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-1796162428954" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-1796162428954" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Ecosistema
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Editor 2
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    https://gabrielgenri.github.io/madrev2/diseno/editor.html
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Web · GitHub</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/madrev2/diseno/editor.html
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/madrev2/diseno/editor.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio web</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 300ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Web en vivo
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 104ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 104ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="16" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="16" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-1796162680938" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-1796162680938" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Utilidades &amp; Audio
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Audio V5
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    https://gabrielgenri.github.io/madrev2/audio/audiov5.html
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Web · GitHub</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/madrev2/audio/audiov5.html
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/madrev2/audio/audiov5.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio web</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            
+              <article class="card-animate group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200/90 dark:border-zinc-800/90 hover:border-zinc-300 dark:hover:border-zinc-700 p-5 shadow-sm hover:shadow-md transition-all" style="animation-delay: 300ms">
+                <div>
+                  <!-- Cabecera de tarjeta: Etiqueta de acceso + Salud + Controles de orden y edición -->
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                      
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Web en vivo
+                </span>
+                      
+                <div class="tooltip-container inline-flex items-center">
+                  <span class="relative flex h-2.5 w-2.5 cursor-help" tabindex="0" aria-label="HTTP 200 OK · 105ms">
+                    <span class="beacon-ring absolute inset-0 rounded-full bg-emerald-500"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="tooltip-text pointer-events-none absolute bottom-full right-0 mb-2 px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 text-[11px] font-mono whitespace-nowrap shadow-lg z-20">
+                    HTTP 200 OK · 105ms
+                  </span>
+                </div>
+              
+                    </div>
+
+                    <!-- Controles tácticos: Subir, Bajar, Editar, Eliminar -->
+                    <div class="flex items-center gap-0.5">
+                      <button type="button" data-action="move-up" data-index="17" aria-label="Subir módulo" title="Subir posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="move-down" data-index="17" disabled="" aria-label="Bajar módulo" title="Bajar posición" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 disabled:opacity-30 disabled:pointer-events-none transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="edit" data-id="mod-1796162820798" aria-label="Editar módulo" title="Editar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"></path>
+                        </svg>
+                      </button>
+
+                      <button type="button" data-action="delete" data-id="mod-1796162820798" aria-label="Eliminar módulo" title="Eliminar módulo" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Título y Categoría -->
+                  <div class="mb-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                      Monitoreo &amp; Datos
+                    </div>
+                    <h3 class="font-display text-xl font-bold tracking-tight text-zinc-900 dark:text-white mt-0.5">
+                      Monitor 2
+                    </h3>
+                  </div>
+
+                  <!-- Descripción -->
+                  <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
+                    https://gabrielgenri.github.io/madrev2/monitor/index.html
+                  </p>
+                </div>
+
+                <!-- Pie de tarjeta: Stack técnico + Botones de acceso -->
+                <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mb-3">
+                    <span>Web · GitHub</span>
+                    <span class="truncate max-w-[160px] opacity-75">
+                      gabrielgenri.github.io/madrev2/monitor/index.html
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    
+                <a href="https://gabrielgenri.github.io/madrev2/monitor/index.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  <span>Abrir sitio web</span>
+                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"></path>
+                  </svg>
+                </a>
+              
+                  </div>
+                </div>
+              </article>
+            </section>
       <!-- Renderizado dinámico mediante JS -->
-    </section>
+   
 
     <!-- Estado vacío cuando la búsqueda/filtro no arroja resultados -->
     <div id="empty-state" class="hidden py-16 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-white/50 dark:bg-obsidian-900/40">
