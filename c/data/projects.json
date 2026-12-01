@@ -1,0 +1,182 @@
+[
+{
+"id": "mod-ecosistema",
+"title": "Ecosistema",
+"description": "Portal articulador y mapa interactivo de proyectos, plataformas editoriales y desarrollos tecnológicos.",
+"category": "Ecosistema",
+"live_url": "https://gabrielgenri.github.io/Ecosistema/",
+"repo_url": "https://github.com/gabrielgenri/Ecosistema",
+"stack": "Portal · Arquitectura Web",
+"primary_action": "live"
+},
+{
+"id": "mod-el-independiente",
+"title": "El Independiente",
+"description": "Edición digital, cobertura periodística y arquitectura de lectura enfocada en claridad editorial.",
+"category": "Periodismo & Media",
+"live_url": "https://gabrielgenri.github.io/elindependiente/",
+"repo_url": "https://github.com/gabrielgenri/elindependiente",
+"stack": "Editorial · Frontend",
+"primary_action": "live"
+},
+{
+"id": "mod-madre-v1",
+"title": "Madre v1",
+"description": "Primera iteración funcional del sistema base Madre: estructura modular y despliegue inicial.",
+"category": "Serie Madre",
+"live_url": "https://gabrielgenri.github.io/Madre/",
+"repo_url": "https://github.com/gabrielgenri/Madre",
+"stack": "Core v1 · Web App",
+"primary_action": "live"
+},
+{
+"id": "mod-madre-v2",
+"title": "Madre v2",
+"description": "Segunda generación de Madre con mejoras en flujo de datos, interfaz adaptativa y rendimiento.",
+"category": "Serie Madre",
+"live_url": "https://gabrielgenri.github.io/madrev2/",
+"repo_url": "https://github.com/gabrielgenri/Madrev2",
+"stack": "Core v2 · Iteración",
+"primary_action": "live"
+},
+{
+"id": "mod-madre-v3",
+"title": "Madre v3",
+"description": "Evolución arquitectónica de tercera generación en desarrollo activo directamente en repositorio.",
+"category": "Serie Madre",
+"live_url": "https://gabrielgenri.github.io/Madrev3/",
+"repo_url": "https://github.com/gabrielgenri/Madrev3",
+"stack": "Repositorio · Core v3",
+"primary_action": "live"
+},
+{
+"id": "mod-escuchame",
+"title": "Escúchame",
+"description": "Herramienta web orientada a accesibilidad sonora, lectura asistida y síntesis de voz en navegador.",
+"category": "Utilidades & Audio",
+"live_url": "https://gabrielgenri.github.io/Escuchame/",
+"repo_url": "https://github.com/gabrielgenri/Escuchame",
+"stack": "Web Speech · Audio",
+"primary_action": "live"
+},
+{
+"id": "mod-rssv4",
+"title": "RSSv4",
+"description": "Agregador y lector táctico de fuentes RSS de cuarta versión para seguimiento informativo sin ruido.",
+"category": "Periodismo & Media",
+"live_url": "https://gabrielgenri.github.io/RSSv4/",
+"repo_url": "https://github.com/gabrielgenri/RSSv4",
+"stack": "Feeds · Parser XML/JSON",
+"primary_action": "live"
+},
+{
+"id": "mod-monitor",
+"title": "Monitor 1",
+"description": "Tablero de observación, métricas y seguimiento operativo de variables y fuentes en tiempo real.",
+"category": "Monitoreo & Datos",
+"live_url": "https://gabrielgenri.github.io/Monitor/",
+"repo_url": "https://github.com/gabrielgenri/Monitor",
+"stack": "Dashboard · Telemetría",
+"primary_action": "live"
+},
+{
+"id": "mod-ei-madre-v1",
+"title": "El Independiente — Madre v1",
+"description": "Integración editorial que acopla la identidad de El Independiente sobre el motor estructural Madre v1.",
+"category": "Periodismo & Media",
+"live_url": "https://gabrielgenri.github.io/El-Independiente-Madre-v1/",
+"repo_url": "https://github.com/gabrielgenri/El-Independiente-Madre-v1",
+"stack": "Integración · Editorial",
+"primary_action": "live"
+},
+{
+"id": "mod-1796160550956",
+"title": "Ecosistema Design",
+"description": "Prototipo de diseño y arquitectura visual para El Independiente sobre estructura Madre.",
+"category": "Periodismo & Media",
+"live_url": "https://gabrielgenri.github.io/elindependiente/madre/design.html",
+"repo_url": "",
+"stack": "Web · GitHub",
+"primary_action": "live"
+},
+{
+"id": "mod-1796160603982",
+"title": "Editor 1",
+"description": "Entorno de edición editorial integrado en el módulo Madre de El Independiente.",
+"category": "Ecosistema",
+"live_url": "https://gabrielgenri.github.io/elindependiente/madre/editor.html",
+"repo_url": "",
+"stack": "Web · GitHub",
+"primary_action": "live"
+},
+{
+"id": "mod-1796160668544",
+"title": "m",
+"description": "Desarrollo modular experimental y utilidades de arquitectura frontend.",
+"category": "Ecosistema",
+"live_url": "https://gabrielgenri.github.io/m/",
+"repo_url": "https://github.com/gabrielgenri/m",
+"stack": "TypeScript · GitHub",
+"primary_action": "live"
+},
+{
+"id": "mod-1796162043278",
+"title": "HELP",
+"description": "Documentación técnica y guía de referencia rápida del sistema Madre.",
+"category": "Ecosistema",
+"live_url": "https://gabrielgenri.github.io/madre/help/",
+"repo_url": "",
+"stack": "Web · GitHub",
+"primary_action": "live"
+},
+{
+"id": "mod-1796162165531",
+"title": "Code",
+"description": "Visor de código, fragmentos y estructura interna dentro de la documentación de Madre.",
+"category": "Ecosistema",
+"live_url": "https://gabrielgenri.github.io/madre/help/code.html",
+"repo_url": "",
+"stack": "Web · GitHub",
+"primary_action": "live"
+},
+{
+"id": "mod-1796162346352",
+"title": "Diseño",
+"description": "Sistema de diseño y maquetación visual de la segunda generación Madre v2.",
+"category": "Ecosistema",
+"live_url": "https://gabrielgenri.github.io/madrev2/diseno/design.html",
+"repo_url": "",
+"stack": "Web · GitHub",
+"primary_action": "live"
+},
+{
+"id": "mod-1796162428954",
+"title": "Editor 2",
+"description": "Segunda iteración del editor visual y de contenidos integrado en Madre v2.",
+"category": "Ecosistema",
+"live_url": "https://gabrielgenri.github.io/madrev2/diseno/editor.html",
+"repo_url": "",
+"stack": "Web · GitHub",
+"primary_action": "live"
+},
+{
+"id": "mod-1796162680938",
+"title": "Audio V5",
+"description": "Módulo de procesamiento y reproducción de audio versión 5 dentro de Madre v2.",
+"category": "Utilidades & Audio",
+"live_url": "https://gabrielgenri.github.io/madrev2/audio/audiov5.html",
+"repo_url": "",
+"stack": "Web · GitHub",
+"primary_action": "live"
+},
+{
+"id": "mod-1796162820798",
+"title": "Monitor 2",
+"description": "Panel secundario de monitoreo y telemetría integrado en la suite Madre v2.",
+"category": "Monitoreo & Datos",
+"live_url": "https://gabrielgenri.github.io/madrev2/monitor/index.html",
+"repo_url": "",
+"stack": "Web · GitHub",
+"primary_action": "live"
+}
+]
