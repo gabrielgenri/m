@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plantilla2 · Landing SaaS</title>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0f1411; --bg-2:#161d18; --line:#2a352d; --text:#eef0e6; --mute:#9aa596;
+  --lime:#c6f432; --lime-ink:#10200a; --coral:#ff6b4a;
+  --f-head:"Gill Sans","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --f-body:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 var(--f-body);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* ============ KEYFRAMES ============ */
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes caret{50%{opacity:0}}
+@keyframes scroll-x{to{transform:translateX(-50%)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+@keyframes grid-move{to{background-position:48px 48px}}
+@keyframes underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(198,244,50,.5)}100%{box-shadow:0 0 0 16px rgba(198,244,50,0)}}
+.reveal{opacity:0}
+.reveal.in{animation:up .8s var(--out) backwards;opacity:1;animation-delay:var(--d,0s)}
+
+/* ============ NAV ============ */
+nav.top{position:sticky;top:0;z-index:10;background:rgba(15,20,17,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.logo{font:700 20px var(--f-head);letter-spacing:-.01em}
+.logo b{color:var(--lime)}
+nav ul{display:flex;gap:26px;list-style:none;margin-left:auto;font-size:14px;color:var(--mute)}
+nav ul a{position:relative;padding:4px 0;transition:color .2s}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--out)}
+nav ul a:hover{color:var(--text)}nav ul a:hover::after{transform:scaleX(1)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:1px solid var(--line);background:none;color:var(--text);font-weight:600;font-size:15px;transition:transform .25s var(--out),background .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--text)}
+.btn.primary{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.btn.primary:hover{background:#d8ff4f;animation:pulse-ring .9s ease-out}
+.btn.sm{padding:8px 16px;font-size:14px}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:96px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.35;animation:grid-move 6s linear infinite;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.tag{display:inline-block;font:12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lime);border:1px solid var(--lime);padding:4px 10px;margin-bottom:20px}
+h1{font:700 clamp(38px,5.6vw,68px)/1.02 var(--f-head);letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--lime);position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;background:var(--coral);transform-origin:left;animation:underline .9s var(--out) .7s backwards}
+.hero p.lead{color:var(--mute);font-size:19px;max-width:48ch;margin:22px 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero > .wrap > div > *{animation:up .8s var(--out) backwards}
+.hero .tag{animation-delay:.05s}.hero h1{animation-delay:.15s}.hero .lead{animation-delay:.28s}.hero .cta{animation-delay:.4s}
+
+/* Terminal */
+.term{background:var(--bg-2);border:1px solid var(--line);font:14px/1.7 var(--f-mono);box-shadow:10px 10px 0 rgba(198,244,50,.12);animation:float 7s ease-in-out infinite}
+.term header{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.term header i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term header i:first-child{background:var(--coral)}
+.term .body{padding:18px;min-height:230px;white-space:pre-wrap}
+.term .p{color:var(--lime)}.term .m{color:var(--mute)}
+.term .caret{display:inline-block;width:8px;height:16px;background:var(--lime);vertical-align:-3px;animation:caret 1s steps(1) infinite}
+
+/* ============ LOGOS ============ */
+.logos{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.logos div{display:inline-flex;gap:64px;animation:scroll-x 28s linear infinite;font:700 20px var(--f-head);color:#56624f;letter-spacing:.05em}
+.logos:hover div{animation-play-state:paused}
+
+/* ============ SECCIONES ============ */
+section{padding:96px 0}
+.eyebrow{font:12px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+h2{font:700 clamp(30px,3.8vw,46px)/1.08 var(--f-head);letter-spacing:-.02em;max-width:20ch}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:72px}
+.feat:nth-of-type(even) .txt{order:2}
+.feat h3{font:700 28px var(--f-head);margin-bottom:12px;letter-spacing:-.01em}
+.feat p{color:var(--mute)}
+.panel{background:var(--bg-2);border:1px solid var(--line);aspect-ratio:4/3;display:grid;place-items:center;font:700 72px var(--f-head);color:var(--lime);position:relative;overflow:hidden;transition:transform .5s var(--out)}
+.panel:hover{transform:rotate(-1.5deg) scale(1.02)}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(198,244,50,.1) 50%,transparent 60%);transform:translateX(-100%);transition:transform .9s var(--out)}
+.panel:hover::after{transform:translateX(100%)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.stats div{padding:40px 28px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font:700 clamp(40px,5vw,64px)/1 var(--f-head);color:var(--lime);letter-spacing:-.03em}
+.stats span{color:var(--mute)}
+
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.rev{background:var(--bg-2);border:1px solid var(--line);padding:28px;transition:transform .35s var(--out),border-color .3s}
+.rev:hover{transform:translateY(-6px);border-color:var(--lime)}
+.rev p{margin-bottom:20px}.rev b{font-size:14px}.rev small{display:block;color:var(--mute)}
+
+/* Pricing */
+.toggle{display:inline-flex;border:1px solid var(--line);margin:28px 0 40px}
+.toggle button{background:none;border:0;color:var(--mute);padding:8px 20px;transition:background .25s,color .25s}
+.toggle button.on{background:var(--lime);color:var(--lime-ink);font-weight:600}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{border:1px solid var(--line);padding:32px;background:var(--bg-2);display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--out)}
+.plan:hover{transform:translateY(-6px)}
+.plan.hot{border-color:var(--lime);position:relative}
+.plan.hot::before{content:"Popular";position:absolute;top:-12px;left:24px;background:var(--lime);color:var(--lime-ink);font:700 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 10px}
+.plan h3{font:700 22px var(--f-head)}
+.price{font:700 46px/1 var(--f-head);letter-spacing:-.03em}
+.price small{font:14px var(--f-body);color:var(--mute);letter-spacing:0}
+.plan ul{list-style:none;color:var(--mute);display:grid;gap:8px;flex:1;margin:8px 0 16px}
+.plan li::before{content:"→ ";color:var(--lime)}
+
+/* FAQ */
+.faq{max-width:760px;margin-top:40px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;padding:20px 0;font:600 18px var(--f-head);cursor:pointer;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 28px/1 var(--f-mono);color:var(--lime);transition:transform .3s var(--out)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--out)}
+.faq details[open] .ans{grid-template-rows:1fr}
+.faq .ans p{overflow:hidden;color:var(--mute);padding-bottom:0}
+.faq details[open] .ans p{padding-bottom:20px}
+
+/* CTA + footer */
+.final{background:var(--lime);color:var(--lime-ink);text-align:center;padding:80px 28px}
+.final h2{margin:0 auto 24px;max-width:18ch}
+.final .btn.primary{background:var(--lime-ink);color:var(--lime);border-color:var(--lime-ink)}
+footer{padding:48px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--lime)}
+
+@media(max-width:860px){
+  .hero .wrap,.feat{grid-template-columns:1fr;gap:32px}.feat:nth-of-type(even) .txt{order:0}
+  .stats,.reviews,.plans{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px solid var(--line)}
+  nav ul{display:none}nav .btn{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a href="#" class="logo">prompt<b>forge</b></a>
+  <ul><li><a href="#features">Funciones</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#precios">Precios</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <a href="#precios" class="btn primary sm">Empezar gratis</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Kit de inicio con IA</span>
+    <h1>Crea apps con IA <em>sin escribir código.</em></h1>
+    <p class="lead">Genera textos e imágenes con un solo prompt. Pagos, usuarios y plantillas ya configurados: conecta tu clave y lanza.</p>
+    <div class="cta"><a href="#precios" class="btn primary">Probar gratis →</a><a href="#features" class="btn">Ver cómo funciona</a></div>
+  </div>
+  <div class="term" aria-hidden="true">
+    <header><i></i><i></i><i></i></header>
+    <div class="body" id="term"></div>
+  </div>
+</div></header>
+
+<div class="logos" aria-hidden="true"><div id="logos"></div></div>
+
+<section id="features"><div class="wrap">
+  <div class="eyebrow reveal">Por qué elegirnos</div>
+  <h2 class="reveal">Todo lo difícil ya está resuelto</h2>
+
+  <div class="feat reveal"><div class="txt"><h3>Enfócate en tu producto</h3><p>Opciones y plantillas configurables para transformar cada prompt a tu medida, sin tocar infraestructura.</p></div><div class="panel">01</div></div>
+  <div class="feat reveal"><div class="txt"><h3>Personalización sin límites</h3><p>Diseña prompts según tono, intereses y público. Cada resultado se adapta a lo que defines.</p></div><div class="panel">02</div></div>
+  <div class="feat reveal"><div class="txt"><h3>Conecta y funciona</h3><p>Pega tu API key y empieza a generar. Autenticación y cobros incluidos desde el primer día.</p></div><div class="panel">03</div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="stats reveal">
+    <div><b data-to="80" data-suf="%">0</b><span>más velocidad y productividad</span></div>
+    <div><b data-to="76" data-suf="k+">0</b><span>usuarios activos</span></div>
+    <div><b data-to="37" data-suf="k+">0</b><span>reseñas positivas</span></div>
+  </div>
+</div></section>
+
+<section id="opiniones" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow reveal">Opiniones</div>
+  <h2 class="reveal">Lo que dicen quienes ya lo usan</h2>
+  <div class="reviews">
+    <article class="rev reveal" style="--d:.0s"><p>No soy desarrolladora y en pocos días tenía una app funcional. La integración con IA lo cambió todo.</p><b>Ana Duarte</b><small>Fundadora</small></article>
+    <article class="rev reveal" style="--d:.1s"><p>El panel es muy claro y pude centrarme en el diseño en vez de pelear con el código.</p><b>Luis Ferreyra</b><small>Diseñador</small></article>
+    <article class="rev reveal" style="--d:.2s"><p>Lo recomiendo a cualquiera que quiera lanzar rápido y bien. Intuitivo y potente.</p><b>Marta Salinas</b><small>Product manager</small></article>
+  </div>
+</div></section>
+
+<section id="precios" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow reveal">Precios</div>
+  <h2 class="reveal">Elige tu plan</h2>
+  <div class="toggle reveal" id="toggle"><button class="on" data-m="1">Mensual</button><button data-m="0">Anual −20%</button></div>
+  <div class="plans">
+    <article class="plan reveal"><h3>Gratis</h3><div class="price" data-p="0">$0<small> /mes</small></div><ul><li>Herramientas básicas</li><li>5.000 tokens</li></ul><a class="btn" href="#">Empezar</a></article>
+    <article class="plan hot reveal" style="--d:.1s"><h3>Starter</h3><div class="price" data-p="19">$19<small> /mes</small></div><ul><li>Herramientas starter</li><li>Soporte al cliente</li><li>40.000 tokens</li></ul><a class="btn primary" href="#">Elegir Starter</a></article>
+    <article class="plan reveal" style="--d:.2s"><h3>Pro</h3><div class="price" data-p="49">$49<small> /mes</small></div><ul><li>Herramientas pro</li><li>300.000 tokens</li><li>Sesiones semanales con expertos</li><li>Soporte prioritario</li></ul><a class="btn" href="#">Elegir Pro</a></article>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow reveal">FAQ</div>
+  <h2 class="reveal">Preguntas frecuentes</h2>
+  <div class="faq reveal">
+    <details><summary>¿Por qué usar esta app?</summary><div class="ans"><p>Viene preconfigurada con prompts listos y generación de imágenes, para que empieces de inmediato.</p></div></details>
+    <details><summary>¿Necesito saber programar?</summary><div class="ans"><p>No. No hace falta conocer front-end, back-end ni autenticación. Los pagos ya están configurados.</p></div></details>
+    <details><summary>¿Cómo empiezo a crear prompts?</summary><div class="ans"><p>Introduce tu API key en el conector y haz tu primera llamada. La documentación te guía paso a paso.</p></div></details>
+  </div>
+</div></section>
+
+<div class="final"><h2>Lanza tu producto esta semana</h2><a href="#precios" class="btn primary">Crear mi cuenta →</a></div>
+
+<footer><div class="wrap"><span>© 2026 promptforge · plantilla de ejemplo</span><span style="display:flex;gap:20px"><a href="#">Términos</a><a href="#">Privacidad</a><a href="#">Contacto</a></span></div></footer>
+
+<script>
+/* ---- utilidades ---- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Reveal + contadores al hacer scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; e.target.classList.add('in'); io.unobserve(e.target);
+  $$('[data-to]',e.target).forEach(countUp);
+}),{threshold:.2});
+$$('.reveal').forEach(n=>io.observe(n));
+function countUp(n){
+  const to=+n.dataset.to,suf=n.dataset.suf||'';
+  if(reduce){n.textContent=to+suf;return}
+  const t0=performance.now();
+  (function f(t){const p=Math.min((t-t0)/1400,1);n.textContent=Math.round(to*(1-Math.pow(1-p,4)))+suf;if(p<1)requestAnimationFrame(f)})(t0);
+}
+
+/* Máquina de escribir en bucle */
+const lines=[
+ ['> prompt: ','Escribe un anuncio para una cafetería de barrio','\n','Generando…','\n\n','✔ "Tu esquina favorita huele a café recién molido."'],
+ ['> prompt: ','Describe un logo minimalista con un colibrí','\n','Generando imagen…','\n\n','✔ logo_colibri.png (1024×1024)'],
+];
+const term=$('#term');
+async function type(){
+  let i=0;
+  while(true){
+    const set=lines[i++%lines.length]; term.innerHTML='<span class="caret"></span>';
+    let out='';
+    for(let k=0;k<set.length;k++){
+      const part=set[k], cls=k===0?'p':(part.startsWith('✔')||part.startsWith('Gener')?'m':'');
+      for(const ch of part){
+        out+=ch; render(out,set,k); await sleep(reduce?0:(k===0?10:28));
+      }
+      if(k===1) await sleep(reduce?0:700);
+    }
+    await sleep(reduce?4000:2600);
+  }
+}
+function render(out,set,k){
+  // pinta cada tramo con su color
+  let html='',used=0;
+  set.forEach((part,idx)=>{
+    const seg=out.slice(used,used+part.length); used+=part.length;
+    if(!seg)return;
+    const cls=idx===0?'p':(part.startsWith('✔')||part.startsWith('Gener')?'m':'');
+    html+=`<span class="${cls}">${seg.replace(/</g,'&lt;')}</span>`;
+  });
+  term.innerHTML=html+'<span class="caret"></span>';
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+type();
+
+/* Logos en bucle continuo */
+const names=['NORTE','Bluma','KIOSCO','arcilla','Tándem','FOGÓN','Marea','ópalo'];
+$('#logos').innerHTML=[...names,...names].map(n=>`<span>${n}</span>`).join('');
+
+/* Toggle mensual / anual */
+$('#toggle').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#toggle button').forEach(x=>x.classList.toggle('on',x===b));
+  const monthly=b.dataset.m==='1';
+  $$('.price').forEach(p=>{const base=+p.dataset.p,v=monthly?base:Math.round(base*.8);
+    p.innerHTML=`$${v}<small> /mes</small>`;p.animate([{transform:'translateY(8px)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'ease-out'});});
+});
+</script>
+</body>
+</html>

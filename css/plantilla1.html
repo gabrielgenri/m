@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plantilla1 · Dashboard</title>
+<style>
+/* =========================================================
+   1. TOKENS
+   ========================================================= */
+:root{
+  --paper:#f3efe6;
+  --paper-2:#ebe5d8;
+  --ink:#1b1a17;
+  --ink-2:#55514a;
+  --line:#d4ccba;
+  --accent:#e4572e;      /* naranja señal */
+  --accent-2:#1f6f6b;    /* verde petróleo */
+  --accent-3:#c9a227;    /* ocre */
+  --card:#fbf9f3;
+  --ok:#2e7d4f;
+  --bad:#b3261e;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --font-body:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-num:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+button,select{font:inherit;color:inherit}
+
+/* =========================================================
+   2. ANIMACIONES (keyframes propios)
+   ========================================================= */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes slide-down{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes grow-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ring{from{stroke-dasharray:0 1000}}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes sheen{from{background-position:-200% 0}to{background-position:200% 0}}
+
+/* Reveal al hacer scroll (lo activa JS con .in) */
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;animation:rise .7s var(--ease-out) backwards;animation-delay:var(--d,0s)}
+
+/* =========================================================
+   3. HEADER
+   ========================================================= */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper);animation:slide-down .6s var(--ease-out) both}
+.ticker{overflow:hidden;white-space:nowrap;border-bottom:1px solid #3a3832;font:12px var(--font-num);color:#b9b2a2}
+.ticker-track{display:inline-flex;gap:48px;padding:6px 0;animation:marquee 40s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker b{color:var(--paper);font-weight:600}
+.up{color:#7bd49c}.down{color:#ff8a7e}
+.bar{display:flex;align-items:center;gap:28px;padding:14px 32px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-size:22px;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;background:var(--accent);display:inline-block;transform:rotate(45deg);animation:blink 2.4s ease-in-out infinite}
+nav{display:flex;gap:4px;margin-left:12px}
+nav a{color:#c9c2b2;text-decoration:none;padding:6px 12px;position:relative;font-size:14px;transition:color .25s}
+nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out)}
+nav a:hover,nav a.on{color:#fff}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+.spacer{flex:1}
+.range{display:flex;border:1px solid #4a4740}
+.range button{background:none;border:0;padding:6px 14px;cursor:pointer;color:#c9c2b2;font-size:13px;transition:background .25s,color .25s}
+.range button+button{border-left:1px solid #4a4740}
+.range button:hover{background:#2b2924}
+.range button.on{background:var(--accent);color:#fff}
+
+/* =========================================================
+   4. LAYOUT
+   ========================================================= */
+main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:36px 32px 56px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.head h1{font-family:var(--font-display);font-weight:500;font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.01em}
+.head p{color:var(--ink-2);max-width:46ch;margin-top:8px}
+.stamp{font:12px var(--font-num);color:var(--ink-2);border:1px solid var(--line);padding:6px 10px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(12,1fr)}
+.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}
+.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+
+.card{background:var(--card);border:1px solid var(--line);padding:22px;position:relative;transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.card:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--paper-2)}
+.card h2{font:600 12px var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
+.card .sub{font-family:var(--font-display);font-size:20px;margin-bottom:16px}
+
+/* KPIs */
+.kpi{border-top:4px solid var(--c,var(--accent))}
+.kpi .val{font:600 clamp(28px,3vw,38px) var(--font-num);letter-spacing:-.02em;margin-top:6px}
+.kpi .delta{font:13px var(--font-num);margin-top:4px}
+.kpi .delta.pos{color:var(--ok)}.kpi .delta.neg{color:var(--bad)}
+.spark{display:block;width:100%;height:36px;margin-top:12px}
+.spark path{fill:none;stroke:var(--c,var(--accent));stroke-width:2;stroke-dasharray:var(--len,300);stroke-dashoffset:var(--len,300)}
+.in .spark path,.spark.in path{animation:draw 1.3s var(--ease-out) .2s forwards}
+
+/* =========================================================
+   5. GRÁFICOS
+   ========================================================= */
+svg text{font:11px var(--font-num);fill:var(--ink-2)}
+.gridline{stroke:var(--line);stroke-dasharray:2 4}
+.axis{stroke:var(--ink);stroke-width:1}
+
+/* línea / área */
+.line-path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.line-path.b{stroke:var(--accent-2)}
+.area{fill:var(--accent);opacity:0}
+.in .line-path{animation:draw 1.6s var(--ease-out) forwards}
+.in .line-path.b{animation-delay:.25s}
+.in .area{animation:fade 1s ease 1.1s forwards;opacity:.0}
+.dot{fill:var(--card);stroke:var(--accent);stroke-width:2;transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.in .dot{animation:pop .4s var(--ease-spring) forwards;animation-delay:calc(1s + var(--i)*60ms)}
+.hit{fill:transparent;cursor:crosshair}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;background:var(--c);margin-right:8px;vertical-align:middle}
+
+/* barras */
+.bar-rect{fill:var(--accent-2);transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:fill .25s}
+.in .bar-rect{animation:grow-y .8s var(--ease-out) forwards;animation-delay:calc(var(--i)*70ms)}
+.bar-rect:hover{fill:var(--accent)}
+
+/* donut */
+.donut-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.donut-seg{fill:none;stroke-width:22;transition:stroke-width .25s,opacity .25s}
+.in .donut-seg{animation:ring 1.2s var(--ease-out) both;animation-delay:calc(var(--i)*150ms)}
+.donut-seg:hover{stroke-width:28}
+.donut-center{font:600 22px var(--font-num);fill:var(--ink);text-anchor:middle}
+.donut-label{font:11px var(--font-body);fill:var(--ink-2);text-anchor:middle;letter-spacing:.1em;text-transform:uppercase}
+.keys{list-style:none;display:grid;gap:8px;font-size:14px}
+.keys li{display:flex;gap:10px;align-items:center}
+.keys i{width:12px;height:12px;background:var(--c)}
+.keys b{font-family:var(--font-num);margin-left:auto;padding-left:16px}
+
+/* =========================================================
+   6. EMBUDO
+   ========================================================= */
+.funnel{display:grid;gap:6px}
+.stage{display:grid;grid-template-columns:130px 1fr 150px;gap:16px;align-items:center}
+.stage .name{font-size:14px;line-height:1.2}
+.stage .name small{display:block;font:600 13px var(--font-num);color:var(--ink-2);margin-top:2px}
+.stage .track{height:44px;display:flex;justify-content:center;background:repeating-linear-gradient(90deg,var(--paper-2) 0 1px,transparent 1px 12px)}
+.stage .fill{height:100%;width:var(--w);background:var(--c);transform:scaleX(0);transform-origin:center;display:flex;align-items:center;justify-content:center;color:#fff;font:600 14px var(--font-num);
+  clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,10px 100%);position:relative;overflow:hidden}
+.stage .fill::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);background-size:200% 100%;animation:sheen 3.2s linear infinite}
+.in .stage .fill{animation:grow-x .9s var(--ease-out) forwards;animation-delay:calc(var(--i)*140ms)}
+.stage .conv{font:13px var(--font-num);color:var(--ink-2)}
+.stage .conv b{color:var(--ink)}
+.stage .conv em{font-style:normal;color:var(--bad)}
+
+/* tooltip */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--paper);padding:6px 10px;font:12px var(--font-num);opacity:0;transform:translate(-50%,-130%);transition:opacity .15s}
+#tip.on{opacity:1}
+
+/* =========================================================
+   7. FOOTER
+   ========================================================= */
+footer{background:var(--ink);color:#b9b2a2;margin-top:auto}
+.foot{max-width:1280px;margin:0 auto;padding:36px 32px;display:grid;gap:32px;grid-template-columns:1.4fr 1fr 1fr 1fr;font-size:14px}
+.foot h3{color:var(--paper);font:600 12px var(--font-body);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.foot a{display:block;color:#b9b2a2;text-decoration:none;padding:2px 0;transition:color .2s,transform .2s}
+.foot a:hover{color:var(--accent);transform:translateX(4px)}
+.foot .brand{color:var(--paper);margin-bottom:10px}
+.legal{border-top:1px solid #3a3832;text-align:center;padding:14px;font:12px var(--font-num)}
+
+/* =========================================================
+   8. RESPONSIVE + ACCESIBILIDAD
+   ========================================================= */
+@media(max-width:960px){
+  .span-3{grid-column:span 6}.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}
+  .foot{grid-template-columns:1fr 1fr}
+  .stage{grid-template-columns:90px 1fr 100px}
+}
+@media(max-width:560px){
+  .span-3{grid-column:span 12}.bar{padding:12px 16px}main{padding:24px 16px}
+  nav{display:none}.foot{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="top">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+  <div class="bar">
+    <div class="brand"><i></i>Plantilla<b style="font-weight:600">1</b></div>
+    <nav>
+      <a href="#" class="on">Resumen</a><a href="#">Ventas</a><a href="#">Clientes</a><a href="#">Informes</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="range" role="group" aria-label="Rango de fechas" id="range">
+      <button data-r="7">7 d</button><button data-r="30" class="on">30 d</button><button data-r="90">90 d</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="head reveal">
+    <div>
+      <h1>Panel de rendimiento</h1>
+      <p>Ingresos, canales y conversión en un solo vistazo. Cambia el rango arriba y todo se recalcula.</p>
+    </div>
+    <div class="stamp" id="stamp"></div>
+  </div>
+
+  <div class="grid">
+    <!-- KPIs -->
+    <article class="card kpi span-3 reveal" style="--c:var(--accent);--d:.05s" id="k1"></article>
+    <article class="card kpi span-3 reveal" style="--c:var(--accent-2);--d:.12s" id="k2"></article>
+    <article class="card kpi span-3 reveal" style="--c:var(--accent-3);--d:.19s" id="k3"></article>
+    <article class="card kpi span-3 reveal" style="--c:var(--ink);--d:.26s" id="k4"></article>
+
+    <!-- Gráfico de líneas -->
+    <section class="card span-8 reveal" id="c-line">
+      <h2>Ingresos</h2>
+      <div class="sub">Este periodo vs. anterior</div>
+      <div class="legend"><span style="--c:var(--accent)">Actual</span><span style="--c:var(--accent-2)">Anterior</span></div>
+      <svg id="line" viewBox="0 0 700 280" width="100%" role="img" aria-label="Gráfico de líneas de ingresos"></svg>
+    </section>
+
+    <!-- Donut -->
+    <section class="card span-4 reveal" style="--d:.1s" id="c-donut">
+      <h2>Canales</h2>
+      <div class="sub">Origen del tráfico</div>
+      <div class="donut-wrap">
+        <svg id="donut" viewBox="0 0 160 160" width="170" role="img" aria-label="Distribución por canal"></svg>
+        <ul class="keys" id="keys"></ul>
+      </div>
+    </section>
+
+    <!-- Barras -->
+    <section class="card span-5 reveal" id="c-bars">
+      <h2>Pedidos</h2>
+      <div class="sub">Volumen por semana</div>
+      <svg id="bars" viewBox="0 0 440 240" width="100%" role="img" aria-label="Gráfico de barras de pedidos"></svg>
+    </section>
+
+    <!-- Embudo -->
+    <section class="card span-7 reveal" style="--d:.1s" id="c-funnel">
+      <h2>Embudo de conversión</h2>
+      <div class="sub">De la visita a la venta</div>
+      <div class="funnel" id="funnel"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot">
+    <div>
+      <div class="brand"><i></i>Plantilla1</div>
+      <p>Plantilla de dashboard en HTML, CSS y JS puro. Sin dependencias.</p>
+    </div>
+    <div><h3>Producto</h3><a href="#">Resumen</a><a href="#">Ventas</a><a href="#">Informes</a></div>
+    <div><h3>Recursos</h3><a href="#">Documentación</a><a href="#">Guía de estilos</a><a href="#">Changelog</a></div>
+    <div><h3>Contacto</h3><a href="#">hola@ejemplo.com</a><a href="#">Soporte</a><a href="#">Estado</a></div>
+  </div>
+  <div class="legal">© 2026 Plantilla1 · datos de ejemplo</div>
+</footer>
+<div id="tip"></div>
+
+<script>
+/* =========================================================
+   FUNCIONES JS REUTILIZABLES
+   ========================================================= */
+const $  = (s, r=document) => r.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs={}, parent) => {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+const fmt = n => n.toLocaleString('es-AR');
+const money = n => '$' + fmt(Math.round(n));
+
+/* PRNG con semilla: mismos datos para el mismo rango */
+function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+
+/* Contador animado */
+function countUp(node, to, {dur=1200, format=fmt}={}){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ node.textContent = format(to); return; }
+  const t0 = performance.now();
+  const step = t => {
+    const p = Math.min((t - t0) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 4);            // easeOutQuart
+    node.textContent = format(to * e);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* Revela elementos al entrar en pantalla y dispara animaciones .in */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.2});
+const watch = node => { node.classList.remove('in'); void node.offsetWidth; io.observe(node); };
+
+/* Tooltip */
+const tip = $('#tip');
+function bindTip(node, text){
+  node.addEventListener('mousemove', e => {
+    tip.textContent = text; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.classList.add('on');
+  });
+  node.addEventListener('mouseleave', () => tip.classList.remove('on'));
+}
+
+/* Longitud real de un path para la animación draw */
+const setLen = p => p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 1);
+
+/* =========================================================
+   DATOS (generados; reemplaza por tu API)
+   ========================================================= */
+function makeData(days){
+  const r = rng(days * 97 + 13);
+  const series = (base, vol) => Array.from({length:days}, (_, i) =>
+    Math.max(200, base + Math.sin(i / 3) * vol + (r() - .5) * vol * 1.4 + i * base * .006));
+  const cur = series(1800, 500), prev = series(1500, 450);
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const visitas = Math.round(days * 920 * (.9 + r() * .2));
+  const funnel = [
+    {n:'Visitas',     v:visitas,                       c:'#1b1a17'},
+    {n:'Registros',   v:Math.round(visitas * .34),     c:'#1f6f6b'},
+    {n:'Carrito',     v:Math.round(visitas * .15),     c:'#c9a227'},
+    {n:'Checkout',    v:Math.round(visitas * .08),     c:'#e4572e'},
+    {n:'Compras',     v:Math.round(visitas * .045),    c:'#2e7d4f'},
+  ];
+  const weeks = Math.min(8, Math.max(4, Math.round(days / 7) + 3));
+  return {
+    cur, prev, funnel,
+    ingresos: sum(cur), ingresosPrev: sum(prev),
+    pedidos: funnel[4].v, visitas,
+    ticket: sum(cur) / funnel[4].v,
+    weeks: Array.from({length:weeks}, (_, i) => Math.round(120 + r() * 160 + i * 8)),
+    canales: [
+      {n:'Orgánico', v:Math.round(30 + r() * 10), c:'#1f6f6b'},
+      {n:'Pago',     v:Math.round(20 + r() * 10), c:'#e4572e'},
+      {n:'Directo',  v:Math.round(15 + r() * 10), c:'#c9a227'},
+      {n:'Referidos',v:Math.round(8  + r() * 8),  c:'#1b1a17'},
+    ]
+  };
+}
+
+/* =========================================================
+   COMPONENTES
+   ========================================================= */
+function kpi(id, label, value, prevValue, format){
+  const n = $('#'+id), d = ((value - prevValue) / prevValue) * 100;
+  n.innerHTML = `<h2>${label}</h2><div class="val">0</div>
+    <div class="delta ${d>=0?'pos':'neg'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}% vs. anterior</div>
+    <svg class="spark" viewBox="0 0 100 36" preserveAspectRatio="none"><path/></svg>`;
+  const r = rng(value | 0), pts = Array.from({length:12}, (_, i) => 18 + Math.sin(i / 2) * 8 + (r() - .5) * 10 + (d >= 0 ? -i : i) * .8);
+  const p = $('path', n);
+  p.setAttribute('d', pts.map((y, i) => (i ? 'L' : 'M') + (i * 100 / 11).toFixed(1) + ' ' + y.toFixed(1)).join(' '));
+  p.style.setProperty('--len', 260);
+  countUp($('.val', n), value, {format});
+  watch(n);
+}
+
+function lineChart(d){
+  const s = $('#line'); s.innerHTML = '';
+  const W = 700, H = 280, m = {l:52, r:14, t:12, b:28}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const all = [...d.cur, ...d.prev], max = Math.ceil(Math.max(...all) / 500) * 500, n = d.cur.length;
+  const x = i => m.l + i * iw / (n - 1), y = v => m.t + ih - v / max * ih;
+  for (let i = 0; i <= 4; i++){
+    const v = max / 4 * i, yy = y(v);
+    el('line', {x1:m.l, x2:W - m.r, y1:yy, y2:yy, class:'gridline'}, s);
+    el('text', {x:m.l - 8, y:yy + 4, 'text-anchor':'end'}, s).textContent = '$' + (v / 1000).toFixed(1) + 'k';
+  }
+  el('line', {x1:m.l, x2:W - m.r, y1:m.t + ih, y2:m.t + ih, class:'axis'}, s);
+  const step = Math.ceil(n / 6);
+  for (let i = 0; i < n; i += step) el('text', {x:x(i), y:H - 8, 'text-anchor':'middle'}, s).textContent = 'd' + (i + 1);
+
+  const path = a => a.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+  el('path', {d:path(d.cur) + ` L${x(n-1)} ${m.t+ih} L${x(0)} ${m.t+ih}Z`, class:'area'}, s).style.fillOpacity = .12;
+  const b = el('path', {d:path(d.prev), class:'line-path b'}, s);
+  const a = el('path', {d:path(d.cur),  class:'line-path'}, s);
+  setLen(a); setLen(b);
+  const stepDots = Math.max(1, Math.floor(n / 10));
+  d.cur.forEach((v, i) => {
+    if (i % stepDots === 0){
+      const c = el('circle', {cx:x(i), cy:y(v), r:4, class:'dot'}, s); c.style.setProperty('--i', i / stepDots);
+    }
+    const hit = el('rect', {x:x(i) - iw / n / 2, y:m.t, width:iw / n, height:ih, class:'hit'}, s);
+    bindTip(hit, `Día ${i+1} · ${money(v)} (ant. ${money(d.prev[i])})`);
+  });
+  watch($('#c-line'));
+}
+
+function barChart(d){
+  const s = $('#bars'); s.innerHTML = '';
+  const W = 440, H = 240, m = {l:36, r:8, t:10, b:28}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const max = Math.ceil(Math.max(...d.weeks) / 100) * 100, bw = iw / d.weeks.length;
+  for (let i = 0; i <= 4; i++){
+    const yy = m.t + ih - ih / 4 * i;
+    el('line', {x1:m.l, x2:W - m.r, y1:yy, y2:yy, class:'gridline'}, s);
+    el('text', {x:m.l - 6, y:yy + 4, 'text-anchor':'end'}, s).textContent = Math.round(max / 4 * i);
+  }
+  d.weeks.forEach((v, i) => {
+    const h = v / max * ih, r = el('rect', {x:m.l + i * bw + bw * .15, y:m.t + ih - h, width:bw * .7, height:h, class:'bar-rect'}, s);
+    r.style.setProperty('--i', i);
+    bindTip(r, `Sem ${i+1} · ${v} pedidos`);
+    el('text', {x:m.l + i * bw + bw / 2, y:H - 8, 'text-anchor':'middle'}, s).textContent = 'S' + (i + 1);
+  });
+  el('line', {x1:m.l, x2:W - m.r, y1:m.t + ih, y2:m.t + ih, class:'axis'}, s);
+  watch($('#c-bars'));
+}
+
+function donutChart(d){
+  const s = $('#donut'); s.innerHTML = '';
+  const R = 56, C = 2 * Math.PI * R, tot = d.canales.reduce((a, c) => a + c.v, 0);
+  let off = 0; $('#keys').innerHTML = '';
+  d.canales.forEach((c, i) => {
+    const len = c.v / tot * C;
+    const seg = el('circle', {cx:80, cy:80, r:R, class:'donut-seg', stroke:c.c,
+      'stroke-dasharray':`${len - 2} ${C - len + 2}`, 'stroke-dashoffset':-off, transform:'rotate(-90 80 80)'}, s);
+    seg.style.setProperty('--i', i);
+    bindTip(seg, `${c.n}: ${(c.v / tot * 100).toFixed(1)}%`);
+    off += len;
+    $('#keys').insertAdjacentHTML('beforeend', `<li style="--c:${c.c}"><i></i>${c.n}<b>${(c.v / tot * 100).toFixed(0)}%</b></li>`);
+  });
+  el('text', {x:80, y:82, class:'donut-center'}, s).textContent = fmt(d.visitas);
+  el('text', {x:80, y:98, class:'donut-label'}, s).textContent = 'visitas';
+  watch($('#c-donut'));
+}
+
+function funnelChart(d){
+  const f = $('#funnel'), top = d.funnel[0].v; f.innerHTML = '';
+  d.funnel.forEach((st, i) => {
+    const prev = i ? d.funnel[i - 1].v : st.v, conv = st.v / prev * 100, w = Math.max(st.v / top * 100, 7);
+    f.insertAdjacentHTML('beforeend', `
+      <div class="stage" style="--i:${i}">
+        <div class="name">${st.n}<small>${fmt(st.v)}</small></div>
+        <div class="track"><div class="fill" style="--w:${w}%;--c:${st.c};--i:${i}"></div></div>
+        <div class="conv">${i ? `<b>${conv.toFixed(1)}%</b> <em>−${(100 - conv).toFixed(0)}%</em>` : '<b>100%</b>'}</div>
+      </div>`);
+  });
+  watch($('#c-funnel'));
+}
+
+function ticker(d){
+  const items = [
+    ['INGRESOS', money(d.ingresos), d.ingresos / d.ingresosPrev - 1],
+    ['PEDIDOS', fmt(d.pedidos), .043], ['TICKET', money(d.ticket), -.012],
+    ['CONVERSIÓN', (d.pedidos / d.visitas * 100).toFixed(2) + '%', .008], ['VISITAS', fmt(d.visitas), .067]
+  ];
+  const html = items.map(([k, v, p]) => `<span>${k} <b>${v}</b> <span class="${p>=0?'up':'down'}">${p>=0?'▲':'▼'}${Math.abs(p*100).toFixed(1)}%</span></span>`).join('');
+  $('#ticker').innerHTML = html + html;      // duplicado para loop continuo
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function render(days){
+  const d = makeData(days);
+  $('#stamp').textContent = `ÚLTIMOS ${days} DÍAS · ${new Date().toLocaleDateString('es-AR')}`;
+  ticker(d);
+  kpi('k1', 'Ingresos',   d.ingresos, d.ingresosPrev, money);
+  kpi('k2', 'Pedidos',    d.pedidos,  d.pedidos * .93, fmt);
+  kpi('k3', 'Ticket medio', d.ticket, d.ticket * 1.02, money);
+  kpi('k4', 'Visitas',    d.visitas,  d.visitas * .94, fmt);
+  lineChart(d); barChart(d); donutChart(d); funnelChart(d);
+}
+
+$('#range').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x === b));
+  render(+b.dataset.r);
+});
+document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+render(30);
+</script>
+</body>
+</html>
