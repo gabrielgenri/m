@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control Ecosistema — Gabriel Genri</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090b',
+              900: '#101014',
+              850: '#16161c',
+              800: '#1e1e26',
+              700: '#2b2b36',
+            },
+            paper: {
+              50: '#fafafa',
+              100: '#f4f4f5',
+              200: '#e4e4e7',
+              300: '#d4d4d8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Hoja de estilos externa en carpeta css/ -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="min-h-screen bg-paper-50 text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-400 flex flex-col">
+
+  <!-- Barra superior de telemetría / sistema -->
+  <div class="border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-obsidian-900/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+      <!-- Identidad del sistema -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center font-mono font-bold text-sm shadow-sm shrink-0">
+          GG
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold tracking-tight text-sm sm:text-base truncate">
+              CONTROL // ECOSISTEMA
+            </span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              v3.0 · JSON DB
+            </span>
+          </div>
+          <p class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 truncate hidden xs:block">
+            data/projects.json · lanzador táctico-editorial
+          </p>
+        </div>
+      </div>
+
+      <!-- Acciones globales -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Botón Ver/Editar JSON crudo -->
+        <button
+          id="btn-view-raw-json"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/25 transition-colors"
+          title="Inspeccionar o editar el documento JSON directamente"
+        >
+          <span>{ }</span>
+          <span class="hidden md:inline">JSON</span>
+        </button>
+
+        <!-- Botón Importar desde GitHub -->
+        <button
+          id="btn-open-github-import"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 transition-colors"
+          title="Autocompletar módulo desde un repositorio público de GitHub"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span class="hidden sm:inline">Importar repo</span>
+        </button>
+
+        <!-- Botón Nuevo Módulo -->
+        <button
+          id="btn-open-create"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 shadow-sm transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Nuevo módulo</span>
+        </button>
+
+        <!-- Selector Tema Claro / Oscuro -->
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          aria-label="Alternar tema claro u oscuro"
+          class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-850 hover:bg-zinc-100 dark:hover:bg-obsidian-800 text-zinc-700 dark:text-zinc-300 transition-colors"
+          title="Alternar modo claro / oscuro"
+        >
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <!-- Encabezado Editorial + Métricas Rápidas -->
+    <header class="mb-8 pb-8 border-b border-zinc-200 dark:border-zinc-800/90">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-obsidian-850 border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Índice Maestro · Almacén JSON Estructurado
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white leading-tight">
+            Ecosistema Digital de Gabriel Genri
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Centro de control y lanzador unificado gestionado sobre <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-obsidian-800">data/projects.json</code>. Supervisión HTTP en vivo, ordenación modular, importación/exportación JSON y edición CRUD completa.
+          </p>
+        </div>
+
+        <!-- Panel de Telemetría / Resumen -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+          <div class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
+            <div class="text-[11px] font-mono uppercase text-zinc-500 dark:text-zinc-400">Módulos</div>
+            <div id="stat-total" class="font-display text-xl sm:text-2xl font-bold mt-0.5">18</div>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
+            <div class="text-[11px] font-mono uppercase text-emerald-600 dark:text-emerald-400">Web en vivo</div>
+            <div id="stat-live" class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-emerald-600 dark:text-emerald-400">18</div>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
+            <div class="text-[11px] font-mono uppercase text-indigo-600 dark:text-indigo-400">Solo código</div>
+            <div id="stat-code" class="font-display text-xl sm:text-2xl font-bold mt-0.5 text-indigo-600 dark:text-indigo-400">0</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra de Controles: Búsqueda, Filtros, JSON I/O y Ping -->
+    <section aria-label="Controles de filtrado y verificación" class="mb-6 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
+      <!-- Búsqueda insensible a tildes -->
+      <div class="relative flex-1 max-w-md">
+        <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar proyecto, stack o URL (ej. Escuchame, Editor)..."
+          class="w-full pl-10 pr-4 py-2 rounded-xl text-sm bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
+        />
+      </div>
+
+      <!-- Filtros y Herramientas JSON -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Filtro tipo de acceso -->
+        <div class="inline-flex p-1 rounded-xl bg-zinc-200/70 dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium" role="group" aria-label="Filtrar por tipo de acceso">
+          <button type="button" data-access-filter="all" class="access-filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-obsidian-800 text-zinc-900 dark:text-white shadow-sm transition-all">
+            Todos
+          </button>
+          <button type="button" data-access-filter="dual" class="access-filter-btn px-2.5 py-1 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all">
+            Dual
+          </button>
+          <button type="button" data-access-filter="live" class="access-filter-btn px-2.5 py-1 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all">
+            Web en vivo
+          </button>
+          <button type="button" data-access-filter="code" class="access-filter-btn px-2.5 py-1 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all">
+            Código
+          </button>
+        </div>
+
+        <!-- Selector Categoría -->
+        <select
+          id="category-filter"
+          aria-label="Filtrar por categoría"
+          class="px-3 py-2 rounded-xl text-xs font-medium bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+        >
+          <option value="all">Todas las categorías</option>
+          <option value="Ecosistema">Ecosistema</option>
+          <option value="Periodismo &amp; Media">Periodismo &amp; Media</option>
+          <option value="Serie Madre">Serie Madre</option>
+          <option value="Utilidades &amp; Audio">Utilidades &amp; Audio</option>
+          <option value="Monitoreo &amp; Datos">Monitoreo &amp; Datos</option>
+        </select>
+
+        <!-- Botón Exportar JSON -->
+        <button
+          id="btn-export-json"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-obsidian-900 hover:bg-zinc-100 dark:hover:bg-obsidian-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 transition-colors"
+          title="Descargar archivo projects.json actualizado"
+        >
+          <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Exportar JSON</span>
+        </button>
+
+        <!-- Botón Cargar JSON -->
+        <input id="json-file-input" type="file" accept=".json,application/json" class="hidden" />
+        <button
+          id="btn-import-json-file"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-obsidian-900 hover:bg-zinc-100 dark:hover:bg-obsidian-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 transition-colors"
+          title="Cargar un archivo projects.json desde tu equipo"
+        >
+          <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+          </svg>
+          <span>Cargar JSON</span>
+        </button>
+
+        <!-- Botón Ping enlaces -->
+        <button
+          id="btn-check-health"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-obsidian-900 hover:bg-zinc-100 dark:hover:bg-obsidian-800 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-200 transition-colors"
+          title="Ejecutar comprobación HTTP en vivo sobre todas las live_url"
+        >
+          <svg id="health-refresh-icon" class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span>Ping enlaces</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Barra de estado de última verificación -->
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Sitio en vivo</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          <span>Repositorio código</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span>Sin respuesta</span>
+        </span>
+      </div>
+      <div id="health-status-summary">
+        Verificando disponibilidad de enlaces...
+      </div>
+    </div>
+
+    <!-- Cuadrícula de Módulos (1 a 3 columnas) -->
+    <section id="projects-grid" aria-label="Módulos del ecosistema" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Renderizado dinámico mediante js/app.js -->
+    </section>
+
+    <!-- Estado vacío -->
+    <div id="empty-state" class="hidden py-16 text-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-white/50 dark:bg-obsidian-900/40">
+      <p class="font-display text-lg font-semibold text-zinc-800 dark:text-zinc-200">
+        No se encontraron módulos coincidentes
+      </p>
+      <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+        Intenta limpiar los filtros o ajusta los términos de búsqueda.
+      </p>
+      <button
+        id="btn-reset-filters"
+        type="button"
+        class="mt-4 px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:opacity-90 transition-opacity"
+      >
+        Restablecer filtros
+      </button>
+    </div>
+  </main>
+
+  <!-- Pie de página con tarjeta de perfil GitHub -->
+  <footer class="mt-12 border-t border-zinc-200 dark:border-zinc-800/90 bg-white/70 dark:bg-obsidian-900/70 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-paper-100/70 dark:bg-obsidian-850/90 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-display font-bold text-base sm:text-lg text-zinc-900 dark:text-white">
+                Perfil de GitHub · @gabrielgenri
+              </h2>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                22 repositorios públicos
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+              Explora el archivo completo de código fuente, experimentos, herramientas editoriales y prototipos en GitHub.
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="https://github.com/gabrielgenri"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 transition-colors shrink-0 shadow-sm"
+        >
+          <span>Ver los 22 repositorios</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-500">
+        <span>CONTROL // ECOSISTEMA · Arquitectura modular (data/ + css/ + js/)</span>
+        <button id="btn-restore-defaults" type="button" class="hover:text-zinc-800 dark:hover:text-zinc-300 underline underline-offset-4 transition-colors">
+          Recargar desde data/projects.json
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Crear / Editar Módulo -->
+  <div id="modal-project" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <h3 id="modal-project-title" class="font-display font-bold text-lg">Nuevo módulo</h3>
+        <button id="btn-close-project-modal" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-obsidian-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-project" class="p-6 space-y-4">
+        <input type="hidden" id="field-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="field-title" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+              Título del proyecto *
+            </label>
+            <input
+              id="field-title"
+              type="text"
+              required
+              placeholder="Ej. Vientos"
+              class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            />
+          </div>
+
+          <div>
+            <label for="field-category" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+              Categoría
+            </label>
+            <select
+              id="field-category"
+              class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            >
+              <option value="Ecosistema">Ecosistema</option>
+              <option value="Periodismo &amp; Media">Periodismo &amp; Media</option>
+              <option value="Serie Madre">Serie Madre</option>
+              <option value="Utilidades &amp; Audio">Utilidades &amp; Audio</option>
+              <option value="Monitoreo &amp; Datos">Monitoreo &amp; Datos</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="field-description" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+            Breve descripción *
+          </label>
+          <textarea
+            id="field-description"
+            rows="2"
+            required
+            placeholder="Describe el propósito editorial o técnico del módulo..."
+            class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="field-live-url" class="block text-xs font-mono uppercase text-emerald-600 dark:text-emerald-400 mb-1.5">
+            URL Web en vivo (live_url — opcional)
+          </label>
+          <input
+            id="field-live-url"
+            type="url"
+            placeholder="https://gabrielgenri.github.io/proyecto/"
+            class="w-full px-3.5 py-2 rounded-xl text-sm font-mono bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+          />
+        </div>
+
+        <div>
+          <label for="field-repo-url" class="block text-xs font-mono uppercase text-indigo-600 dark:text-indigo-400 mb-1.5">
+            URL Repositorio GitHub (repo_url — opcional)
+          </label>
+          <input
+            id="field-repo-url"
+            type="url"
+            placeholder="https://github.com/gabrielgenri/proyecto"
+            class="w-full px-3.5 py-2 rounded-xl text-sm font-mono bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="field-stack" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+              Etiqueta técnica / Stack
+            </label>
+            <input
+              id="field-stack"
+              type="text"
+              placeholder="HTML · JS · GitHub Pages"
+              class="w-full px-3.5 py-2 rounded-xl text-sm font-mono bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            />
+          </div>
+
+          <div>
+            <label for="field-primary" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+              Acción principal
+            </label>
+            <select
+              id="field-primary"
+              class="w-full px-3.5 py-2 rounded-xl text-sm bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+            >
+              <option value="auto">Automática (Web si existe)</option>
+              <option value="live">Abrir sitio web</option>
+              <option value="code">Ver código fuente</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            id="btn-cancel-project-modal"
+            class="px-4 py-2 rounded-xl text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl text-xs font-medium bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:opacity-90 transition-opacity"
+          >
+            Guardar en JSON
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Editor Crudo de JSON -->
+  <div id="modal-raw-json" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-3xl rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <h3 class="font-display font-bold text-lg">Editor Directo · data/projects.json</h3>
+        </div>
+        <button id="btn-close-raw-json" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-obsidian-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 flex-1 overflow-y-auto space-y-3">
+        <p class="text-xs text-zinc-600 dark:text-zinc-400">
+          Edita directamente la estructura JSON de todos los módulos. Los cambios se reflejarán inmediatamente en la interfaz y podrás descargar el archivo actualizado.
+        </p>
+        <textarea
+          id="raw-json-textarea"
+          rows="16"
+          spellcheck="false"
+          class="w-full p-4 rounded-xl text-xs font-mono leading-relaxed bg-paper-50 dark:bg-obsidian-950 text-zinc-800 dark:text-emerald-300 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+        ></textarea>
+      </div>
+
+      <div class="px-6 py-4 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+        <button
+          id="btn-copy-raw-json"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs font-mono font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors"
+        >
+          Copiar JSON
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-cancel-raw-json"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors"
+          >
+            Cancelar
+          </button>
+          <button
+            id="btn-save-raw-json"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-medium bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold transition-colors"
+          >
+            Aplicar cambios JSON
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Importar desde GitHub -->
+  <div id="modal-github" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          <h3 class="font-display font-bold text-lg">Importar desde GitHub</h3>
+        </div>
+        <button id="btn-close-github-modal" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-obsidian-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-github-import" class="p-6 space-y-4">
+        <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Introduce la URL de un repositorio público de GitHub (o <code class="font-mono text-indigo-500">usuario/repo</code>). Se obtendrán automáticamente el nombre, descripción, lenguaje y la URL de GitHub Pages si está publicada.
+        </p>
+
+        <div>
+          <label for="github-url-input" class="block text-xs font-mono uppercase text-zinc-600 dark:text-zinc-400 mb-1.5">
+            URL o slug del repositorio
+          </label>
+          <input
+            id="github-url-input"
+            type="text"
+            required
+            placeholder="https://github.com/gabrielgenri/Vientos"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono bg-paper-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+          />
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <button type="button" class="quick-repo-pill text-[11px] font-mono px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-obsidian-850 hover:bg-indigo-500/15 text-zinc-600 dark:text-zinc-400 hover:text-indigo-400 transition-colors" data-repo="https://github.com/gabrielgenri/Vientos">
+              gabrielgenri/Vientos
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            id="btn-cancel-github-modal"
+            class="px-4 py-2 rounded-xl text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors"
+          >
+            Cancelar
+          </button>
+          <button
+            id="btn-submit-github"
+            type="submit"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
+          >
+            <span>Consultar y rellenar</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirmación de Eliminación -->
+  <div id="modal-delete" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-6">
+      <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white">Eliminar módulo</h3>
+      <p id="delete-modal-text" class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        ¿Estás seguro de que deseas eliminar este módulo del almacén JSON?
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button
+          id="btn-cancel-delete"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors"
+        >
+          Cancelar
+        </button>
+        <button
+          id="btn-confirm-delete"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-medium bg-rose-600 hover:bg-rose-500 text-white transition-colors"
+        >
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Script principal separado en carpeta js/ -->
+  <script src="./js/app.js"></script>
+</body>
+</html>
