@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroApps Studio - Dark Glassmorphism Dashboard</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        glass: {
+                            100: 'rgba(255, 255, 255, 0.05)',
+                            200: 'rgba(255, 255, 255, 0.1)',
+                            300: 'rgba(255, 255, 255, 0.15)',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            glow: 'rgba(99, 102, 241, 0.15)',
+                        }
+                    },
+                    boxShadow: {
+                        glass: '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                        neon: '0 0 20px rgba(99, 102, 241, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Custom Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+            transform: translateY(-2px);
+        }
+        .glass-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+        }
+        .glass-input:focus {
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+            outline: none;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.1); }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
+        
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        .animate-pulse-glow { animation: pulseGlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+    <!-- Fondo con Malla Gradiente y Efectos de Luz (Ambient Glows) -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px] animate-pulse-glow"></div>
+        <div class="absolute top-1/2 -right-40 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] animate-pulse-glow" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-blue-600/15 rounded-full blur-[120px] animate-pulse-glow" style="animation-delay: 1s;"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.03]"></div>
+    </div>
+
+    <!-- App Wrapper -->
+    <div class="relative z-10 flex h-screen overflow-hidden">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="w-72 glass-panel border-r border-glass-border flex flex-col justify-between shrink-0 hidden md:flex transition-all duration-300">
+            <div>
+                <!-- Brand / Logo -->
+                <div class="p-6 flex items-center space-x-3 border-b border-glass-border">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-neon">
+                        <i class="fa-solid fa-cubes text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base tracking-wide bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">MicroApps</h1>
+                        <span class="text-xs text-indigo-400 font-medium tracking-wider uppercase">Studio v2.4</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="p-4 space-y-1.5">
+                    <a href="#" onclick="switchTab('catalog')" id="nav-catalog" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 shadow-lg shadow-indigo-500/10">
+                        <i class="fa-solid fa-store w-5 text-center"></i>
+                        <span>Catálogo de Apps</span>
+                    </a>
+                    <a href="#" onclick="switchTab('sandbox')" id="nav-sandbox" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-glass-100 border border-transparent">
+                        <i class="fa-solid fa-box-open w-5 text-center"></i>
+                        <span>Sandbox Runner</span>
+                        <span class="ml-auto px-1.5 py-0.5 text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded">ISO</span>
+                    </a>
+                    <a href="#" onclick="switchTab('ide')" id="nav-ide" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-glass-100 border border-transparent">
+                        <i class="fa-solid fa-code w-5 text-center"></i>
+                        <span>Live IDE</span>
+                    </a>
+                    <a href="#" onclick="switchTab('generator')" id="nav-generator" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-glass-100 border border-transparent">
+                        <i class="fa-solid fa-wand-magic-sparkles w-5 text-center"></i>
+                        <span>AI Generator</span>
+                        <span class="ml-auto px-1.5 py-0.5 text-[10px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30 rounded">NEW</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- User Status & Quick Metrics -->
+            <div class="p-4 border-t border-glass-border">
+                <div class="glass-card p-3 rounded-xl mb-4">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                        <span>Contenedores Activos</span>
+                        <span class="text-emerald-400 font-semibold">4 / 8</span>
+                    </div>
+                    <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
+                        <div class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-1.5 rounded-full" style="width: 50%"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-3 p-2 rounded-xl bg-glass-100 border border-glass-border">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces" alt="Avatar" class="w-9 h-9 rounded-lg object-cover border border-indigo-500/40">
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-slate-900 rounded-full"></span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-semibold text-slate-200 truncate">Elena Vance</p>
+                        <p class="text-[11px] text-slate-400 truncate">Lead Architect</p>
+                    </div>
+                    <button class="text-slate-400 hover:text-slate-200 p-1.5 rounded-lg hover:bg-glass-200 transition">
+                        <i class="fa-solid fa-gear text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN CONTENT AREA ================= -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            
+            <!-- Top Header -->
+            <header class="glass-panel border-b border-glass-border h-16 flex items-center justify-between px-6 shrink-0 z-20">
+                <div class="flex items-center space-x-4">
+                    <button class="md:hidden text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <!-- Breadcrumbs -->
+                    <div class="flex items-center space-x-2 text-sm">
+                        <span class="text-slate-400">Workspace</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-slate-600"></i>
+                        <span id="current-view-title" class="font-semibold text-slate-100">Catálogo de Aplicaciones</span>
+                    </div>
+                </div>
+
+                <!-- Search & Actions Header -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden sm:block w-64">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                        </span>
+                        <input type="text" placeholder="Buscar microapp, comando..." class="w-full pl-9 pr-4 py-1.5 text-xs rounded-xl glass-input text-slate-200 placeholder-slate-500 transition-all">
+                    </div>
+
+                    <button class="relative p-2 rounded-xl glass-card text-slate-300 hover:text-white transition">
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-indigo-500 rounded-full animate-ping"></span>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-indigo-500 rounded-full"></span>
+                        <i class="fa-regular fa-bell text-sm"></i>
+                    </button>
+
+                    <button onclick="switchTab('generator')" class="hidden sm:flex items-center space-x-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-medium shadow-neon transition duration-200">
+                        <i class="fa-solid fa-plus text-[10px]"></i>
+                        <span>Nueva MicroApp</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Viewport Container -->
+            <div class="flex-1 overflow-y-auto p-6 relative">
+
+                <!-- ================= VIEW 1: CATALOG ================= -->
+                <div id="view-catalog" class="space-y-6">
+                    <!-- Banner Hero Minimalista -->
+                    <div class="glass-panel p-8 rounded-2xl relative overflow-hidden border border-glass-border">
+                        <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="max-w-2xl relative z-10">
+                            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-4">
+                                <i class="fa-solid fa-bolt text-[10px]"></i>
+                                <span>Infraestructura Serverless Edge</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">Despliega microaplicaciones al instante</h2>
+                            <p class="text-slate-400 text-sm mb-6">Explora componentes listos para producción, ejecuta entornos aislados en sandboxes seguros o genera código modular mediante Inteligencia Artificial.</p>
+                            <div class="flex flex-wrap gap-3">
+                                <button onclick="switchTab('sandbox')" class="px-4 py-2 rounded-xl bg-white text-slate-950 font-semibold text-xs hover:bg-slate-200 transition shadow-lg">
+                                    Abrir Sandbox <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                                <button onclick="switchTab('ide')" class="px-4 py-2 rounded-xl glass-card text-slate-200 font-semibold text-xs hover:bg-glass-200 transition">
+                                    Iniciar Live IDE
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filtros y Categorías -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-center space-x-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
+                            <button class="px-3.5 py-1.5 rounded-xl bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 text-xs font-medium whitespace-nowrap">Todas (12)</button>
+                            <button class="px-3.5 py-1.5 rounded-xl glass-card text-slate-400 hover:text-white text-xs font-medium whitespace-nowrap transition">Analítica</button>
+                            <button class="px-3.5 py-1.5 rounded-xl glass-card text-slate-400 hover:text-white text-xs font-medium whitespace-nowrap transition">Productividad</button>
+                            <button class="px-3.5 py-1.5 rounded-xl glass-card text-slate-400 hover:text-white text-xs font-medium whitespace-nowrap transition">Utilidades Dev</button>
+                            <button class="px-3.5 py-1.5 rounded-xl glass-card text-slate-400 hover:text-white text-xs font-medium whitespace-nowrap transition">IA / ML</button>
+                        </div>
+                        <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
+                            <select class="glass-input px-3 py-1.5 rounded-xl text-xs text-slate-300 focus:outline-none">
+                                <option>Ordenar por: Más populares</option>
+                                <option>Recientes</option>
+                                <option>Uso de CPU</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Grid de Aplicaciones -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- App Card 1 -->
+                        <div class="glass-card p-5 rounded-2xl flex flex-col justify-between group">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400 group-hover:scale-110 transition duration-300">
+                                        <i class="fa-solid fa-chart-line text-lg"></i>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                        Activo (v1.4)
+                                    </span>
+                                </div>
+                                <h3 class="font-semibold text-base text-white mb-1 group-hover:text-indigo-300 transition">MetricsPulse Pro</h3>
+                                <p class="text-xs text-slate-400 mb-4 line-clamp-2">Dashboard de métricas en tiempo real con WebSockets seguros y gráficos vectoriales interactivos.</p>
+                            </div>
+                            <div>
+                                <div class="flex items-center space-x-2 text-[11px] text-slate-500 mb-4 pt-3 border-t border-glass-border">
+                                    <span><i class="fa-solid fa-microchip mr-1"></i> 14MB RAM</span>
+                                    <span>•</span>
+                                    <span><i class="fa-solid fa-bolt mr-1"></i> 12ms Latencia</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="launchApp('MetricsPulse Pro', 'https://example.com')" class="flex-1 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition flex items-center justify-center space-x-1.5">
+                                        <i class="fa-solid fa-play text-[10px]"></i>
+                                        <span>Ejecutar Sandbox</span>
+                                    </button>
+                                    <button onclick="switchTab('ide')" class="p-2 rounded-xl glass-card text-slate-400 hover:text-white transition" title="Editar en IDE">
+                                        <i class="fa-solid fa-code text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- App Card 2 -->
+                        <div class="glass-card p-5 rounded-2xl flex flex-col justify-between group">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-110 transition duration-300">
+                                        <i class="fa-solid fa-terminal text-lg"></i>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                        Activo (v2.0)
+                                    </span>
+                                </div>
+                                <h3 class="font-semibold text-base text-white mb-1 group-hover:text-purple-300 transition">CloudShell Terminal</h3>
+                                <p class="text-xs text-slate-400 mb-4 line-clamp-2">Consola CLI remota basada en navegador con soporte multi-instancia y tokens cifrados.</p>
+                            </div>
+                            <div>
+                                <div class="flex items-center space-x-2 text-[11px] text-slate-500 mb-4 pt-3 border-t border-glass-border">
+                                    <span><i class="fa-solid fa-microchip mr-1"></i> 28MB RAM</span>
+                                    <span>•</span>
+                                    <span><i class="fa-solid fa-bolt mr-1"></i> 24ms Latencia</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="launchApp('CloudShell Terminal', 'https://example.com')" class="flex-1 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition flex items-center justify-center space-x-1.5">
+                                        <i class="fa-solid fa-play text-[10px]"></i>
+                                        <span>Ejecutar Sandbox</span>
+                                    </button>
+                                    <button onclick="switchTab('ide')" class="p-2 rounded-xl glass-card text-slate-400 hover:text-white transition" title="Editar en IDE">
+                                        <i class="fa-solid fa-code text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- App Card 3 -->
+                        <div class="glass-card p-5 rounded-2xl flex flex-col justify-between group">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition duration-300">
+                                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                                        Inactivo
+                                    </span>
+                                </div>
+                                <h3 class="font-semibold text-base text-white mb-1 group-hover:text-emerald-300 transition">VaultKey Manager</h3>
+                                <p class="text-xs text-slate-400 mb-4 line-clamp-2">Gestor seguro de credenciales con encriptación AES-256 del lado del cliente.</p>
+                            </div>
+                            <div>
+                                <div class="flex items-center space-x-2 text-[11px] text-slate-500 mb-4 pt-3 border-t border-glass-border">
+                                    <span><i class="fa-solid fa-microchip mr-1"></i> 8MB RAM</span>
+                                    <span>•</span>
+                                    <span><i class="fa-solid fa-bolt mr-1"></i> 8ms Latencia</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="launchApp('VaultKey Manager', 'https://example.com')" class="flex-1 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition flex items-center justify-center space-x-1.5">
+                                        <i class="fa-solid fa-play text-[10px]"></i>
+                                        <span>Ejecutar Sandbox</span>
+                                    </button>
+                                    <button onclick="switchTab('ide')" class="p-2 rounded-xl glass-card text-slate-400 hover:text-white transition" title="Editar en IDE">
+                                        <i class="fa-solid fa-code text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= VIEW 2: SANDBOX RUNNER ================= -->
+                <div id="view-sandbox" class="space-y-6 hidden">
+                    <!-- Sandbox Control Bar -->
+                    <div class="glass-panel p-4 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 border border-glass-border">
+                        <div class="flex items-center space-x-3 w-full md:w-auto">
+                            <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+                            <div>
+                                <h3 id="sandbox-app-name" class="font-semibold text-sm text-white">MetricsPulse Pro [Sandbox ISO]</h3>
+                                <p class="text-[11px] text-slate-400">Contenedor aislado via iframe sandbox (allow-scripts)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 w-full md:w-auto justify-end">
+                            <button onclick="reloadSandbox()" class="px-3 py-1.5 rounded-xl glass-card text-xs text-slate-300 hover:text-white transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-rotate-right text-[10px]"></i>
+                                <span>Reiniciar Contenedor</span>
+                            </button>
+                            <button onclick="toggleFullscreenSandbox()" class="px-3 py-1.5 rounded-xl glass-card text-xs text-slate-300 hover:text-white transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-expand text-[10px]"></i>
+                                <span>Pantalla Completa</span>
+                            </button>
+                            <span class="h-4 w-[1px] bg-glass-border mx-1"></span>
+                            <button onclick="switchTab('catalog')" class="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-300 border border-rose-500/30 text-xs hover:bg-rose-500/20 transition">
+                                Detener App
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Iframe Sandbox Container -->
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-glass-border h-[600px] flex flex-col relative group">
+                        <!-- Simulación de barra de navegación del sandbox -->
+                        <div class="bg-slate-900/80 px-4 py-2 border-b border-glass-border flex items-center space-x-2">
+                            <div class="flex space-x-1.5">
+                                <div class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
+                            </div>
+                            <div class="flex-1 mx-4">
+                                <div class="bg-slate-950/60 border border-glass-border rounded-lg px-3 py-1 text-[11px] text-slate-400 flex items-center justify-between">
+                                    <span class="truncate">sandbox://app-instance-8842/index.html</span>
+                                    <i class="fa-solid fa-lock text-[10px] text-emerald-400"></i>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-indigo-400 font-mono">ISOLATED_ENV</span>
+                        </div>
+                        
+                        <!-- Contenedor iframe real o simulación de app ejecutándose -->
+                        <div class="flex-1 relative bg-slate-950 flex flex-col items-center justify-center p-8 text-center" id="sandbox-viewport">
+                            <!-- Contenido dinámico del sandbox (Demostración de App Mock) -->
+                            <div class="w-full max-w-4xl space-y-6 text-left">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="text-lg font-bold text-white">Análisis de Rendimiento Global</h4>
+                                        <p class="text-xs text-slate-400">Datos simulados en tiempo real desde el contenedor seguro.</p>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-xs font-mono">CPU: 2.4%</span>
+                                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-xs font-mono">MEM: 18.2 MB</span>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="glass-card p-4 rounded-xl">
+                                        <span class="text-xs text-slate-400">Peticiones HTTP/s</span>
+                                        <p class="text-2xl font-bold text-white mt-1">24,890 <span class="text-xs font-normal text-emerald-400">+12%</span></p>
+                                    </div>
+                                    <div class="glass-card p-4 rounded-xl">
+                                        <span class="text-xs text-slate-400">Tasa de Error</span>
+                                        <p class="text-2xl font-bold text-white mt-1">0.01% <span class="text-xs font-normal text-emerald-400">-0.04%</span></p>
+                                    </div>
+                                    <div class="glass-card p-4 rounded-xl">
+                                        <span class="text-xs text-slate-400">Ancho de Banda</span>
+                                        <p class="text-2xl font-bold text-white mt-1">1.2 GB <span class="text-xs font-normal text-indigo-400">Stable</span></p>
+                                    </div>
+                                </div>
+                                <div class="glass-card p-6 rounded-xl flex items-center justify-center h-48 border border-glass-border">
+                                    <div class="text-center space-y-2">
+                                        <i class="fa-solid fa-chart-area text-3xl text-indigo-400/50"></i>
+                                        <p class="text-xs text-slate-400">Renderizado gráfico interactivo operando dentro del sandbox.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= VIEW 3: LIVE IDE ================= -->
+                <div id="view-ide" class="space-y-6 hidden">
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-glass-border flex flex-col lg:flex-row h-[650px]">
+                        <!-- Sidebar Archivos IDE -->
+                        <div class="w-full lg:w-64 bg-slate-900/60 border-r border-glass-border flex flex-col shrink-0">
+                            <div class="p-4 border-b border-glass-border flex items-center justify-between text-xs font-semibold text-slate-300">
+                                <span>Explorador de Archivos</span>
+                                <div class="flex space-x-1">
+                                    <button class="p-1 hover:bg-glass-200 rounded text-slate-400 hover:text-white"><i class="fa-solid fa-file-plus"></i></button>
+                                    <button class="p-1 hover:bg-glass-200 rounded text-slate-400 hover:text-white"><i class="fa-solid fa-folder-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="p-2 space-y-1 text-xs text-slate-300 overflow-y-auto flex-1">
+                                <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-indigo-600/20 text-indigo-300 font-medium">
+                                    <i class="fa-brands fa-html5 text-orange-400"></i>
+                                    <span>index.html</span>
+                                </div>
+                                <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg hover:bg-glass-100 text-slate-400 hover:text-slate-200 cursor-pointer transition">
+                                    <i class="fa-brands fa-css3-alt text-blue-400"></i>
+                                    <span>styles.css</span>
+                                </div>
+                                <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg hover:bg-glass-100 text-slate-400 hover:text-slate-200 cursor-pointer transition">
+                                    <i class="fa-brands fa-js text-yellow-400"></i>
+                                    <span>app.js</span>
+                                </div>
+                                <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg hover:bg-glass-100 text-slate-400 hover:text-slate-200 cursor-pointer transition">
+                                    <i class="fa-solid fa-gear text-slate-400"></i>
+                                    <span>manifest.json</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Editor Central y Previsualización Dividida -->
+                        <div class="flex-1 flex flex-col min-w-0 bg-slate-950/40">
+                            <!-- IDE Toolbar -->
+                            <div class="px-4 py-2 bg-slate-900/60 border-b border-glass-border flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2 text-slate-300">
+                                    <span class="font-mono text-indigo-400">index.html</span>
+                                    <span class="text-slate-600">|</span>
+                                    <span class="text-slate-500">UTF-8</span>
+                                    <span class="text-slate-500">HTML5</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="runIdePreview()" class="px-3 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/30 font-semibold transition flex items-center space-x-1.5">
+                                        <i class="fa-solid fa-play text-[10px]"></i>
+                                        <span>Compilar & Ejecutar</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- IDE Split View: Code Editor + Live Preview -->
+                            <div class="flex-1 grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-glass-border overflow-hidden">
+                                <!-- Code Input Area -->
+                                <div class="p-4 font-mono text-xs text-slate-300 overflow-y-auto bg-slate-950/80 leading-relaxed">
+                                    <textarea id="ide-code-input" class="w-full h-full bg-transparent resize-none focus:outline-none text-slate-200 font-mono" rows="20">&lt;div class="p-6 bg-slate-900 rounded-xl border border-indigo-500/30 text-white"&gt;
+  &lt;h2 class="text-xl font-bold mb-2 text-indigo-400"&gt;MicroApp Dinámica&lt;/h2&gt;
+  &lt;p class="text-xs text-slate-400 mb-4"&gt;Editado en vivo desde el IDE integrado.&lt;/p&gt;
+  &lt;button onclick="alert('Acción ejecutada!')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-xs font-semibold shadow-neon"&gt;
+    Probar Evento
+  &lt;/button&gt;
+&lt;/div&gt;</textarea>
+                                </div>
+                                <!-- Live Output Preview -->
+                                <div class="p-6 bg-slate-950 flex flex-col justify-center items-center overflow-y-auto" id="ide-preview-container">
+                                    <div class="w-full" id="ide-rendered-output">
+                                        <div class="p-6 bg-slate-900 rounded-xl border border-indigo-500/30 text-white">
+                                          <h2 class="text-xl font-bold mb-2 text-indigo-400">MicroApp Dinámica</h2>
+                                          <p class="text-xs text-slate-400 mb-4">Editado en vivo desde el IDE integrado.</p>
+                                          <button onclick="alert('Acción ejecutada!')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-xs font-semibold shadow-neon">
+                                            Probar Evento
+                                          </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= VIEW 4: AUTOMATIC GENERATOR (AI) ================= -->
+                <div id="view-generator" class="space-y-6 hidden">
+                    <div class="glass-panel p-8 rounded-2xl border border-glass-border max-w-3xl mx-auto space-y-6">
+                        <div class="text-center space-y-2">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center mx-auto shadow-neon">
+                                <i class="fa-solid fa-wand-magic-sparkles text-white text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Generador Automático de Apps (AI Studio)</h3>
+                            <p class="text-xs text-slate-400">Describe la microaplicación que necesitas y el motor generará la estructura estática optimizada al instante.</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2">Prompt o Descripción de la App</label>
+                                <textarea rows="3" placeholder="Ej: Crea un widget de notas rápidas con selector de color y guardado local en el navegador..." class="w-full glass-input p-3 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:outline-none"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-2">Framework Estático</label>
+                                    <select class="w-full glass-input p-2.5 rounded-xl text-xs text-slate-300 focus:outline-none">
+                                        <option>Vanilla JS + Tailwind CSS</option>
+                                        <option>Alpine.js Component</option>
+                                        <option>React Standalone Widget</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-2">Modo de Aislamiento</label>
+                                    <select class="w-full glass-input p-2.5 rounded-xl text-xs text-slate-300 focus:outline-none">
+                                        <option>Iframe Sandbox Estricto</option>
+                                        <option>Web Component Shadow DOM</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button onclick="simulateGeneration()" class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-xs shadow-neon transition flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-microchip text-xs"></i>
+                                <span>Generar MicroApp Automáticamente</span>
+                            </button>
+                        </div>
+
+                        <!-- Progress State Hidden by default -->
+                        <div id="gen-loading" class="hidden text-center space-y-3 pt-4 border-t border-glass-border">
+                            <div class="inline-block animate-spin rounded-full h-6 w-6 border-2 border-indigo-500 border-t-transparent"></div>
+                            <p class="text-xs text-indigo-300 font-medium">Sintetizando componentes y compilando assets estáticos...</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= JAVASCRIPT INTERACTION LOGIC ================= -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all views
+            document.getElementById('view-catalog').classList.add('hidden');
+            document.getElementById('view-sandbox').classList.add('hidden');
+            document.getElementById('view-ide').classList.add('hidden');
+            document.getElementById('view-generator').classList.add('hidden');
+
+            // Remove active state from all nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.className = "nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-glass-100 border border-transparent";
+            });
+
+            // Show selected view and activate nav item
+            document.getElementById('view-' + tabId).classList.remove('hidden');
+            const activeNav = document.getElementById('nav-' + tabId);
+            if(activeNav) {
+                activeNav.className = "nav-item flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 shadow-lg shadow-indigo-500/10";
+            }
+
+            // Update breadcrumb title
+            const titles = {
+                'catalog': 'Catálogo de Aplicaciones',
+                'sandbox': 'Sandbox Runner (ISO)',
+                'ide': 'Live IDE en Vivo',
+                'generator': 'AI Generador Automático'
+            };
+            document.getElementById('current-view-title').innerText = titles[tabId] || 'Dashboard';
+        }
+
+        function launchApp(appName, url) {
+            document.getElementById('sandbox-app-name').innerText = appName + ' [Sandbox ISO]';
+            switchTab('sandbox');
+        }
+
+        function reloadSandbox() {
+            const vp = document.getElementById('sandbox-viewport');
+            vp.style.opacity = '0.3';
+            setTimeout(() => {
+                vp.style.opacity = '1';
+            }, 400);
+        }
+
+        function toggleFullscreenSandbox() {
+            const container = document.getElementById('sandbox-viewport');
+            if (!document.fullscreenElement) {
+                container.requestFullscreen().catch(err => {
+                    alert(`Error al activar pantalla completa: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function runIdePreview() {
+            const code = document.getElementById('ide-code-input').value;
+            document.getElementById('ide-rendered-output').innerHTML = code;
+        }
+
+        function simulateGeneration() {
+            const loader = document.getElementById('gen-loading');
+            loader.classList.remove('hidden');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                alert('¡MicroApp generada y añadida al catálogo con éxito!');
+                switchTab('catalog');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
