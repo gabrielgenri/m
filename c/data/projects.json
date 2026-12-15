@@ -1,182 +1,382 @@
 [
-{
-"id": "mod-ecosistema",
-"title": "Ecosistema",
-"description": "Portal articulador y mapa interactivo de proyectos, plataformas editoriales y desarrollos tecnológicos.",
-"category": "Ecosistema",
-"live_url": "https://gabrielgenri.github.io/Ecosistema/",
-"repo_url": "https://github.com/gabrielgenri/Ecosistema",
-"stack": "Portal · Arquitectura Web",
-"primary_action": "live"
-},
-{
-"id": "mod-el-independiente",
-"title": "El Independiente",
-"description": "Edición digital, cobertura periodística y arquitectura de lectura enfocada en claridad editorial.",
-"category": "Periodismo & Media",
-"live_url": "https://gabrielgenri.github.io/elindependiente/",
-"repo_url": "https://github.com/gabrielgenri/elindependiente",
-"stack": "Editorial · Frontend",
-"primary_action": "live"
-},
-{
-"id": "mod-madre-v1",
-"title": "Madre v1",
-"description": "Primera iteración funcional del sistema base Madre: estructura modular y despliegue inicial.",
-"category": "Serie Madre",
-"live_url": "https://gabrielgenri.github.io/Madre/",
-"repo_url": "https://github.com/gabrielgenri/Madre",
-"stack": "Core v1 · Web App",
-"primary_action": "live"
-},
-{
-"id": "mod-madre-v2",
-"title": "Madre v2",
-"description": "Segunda generación de Madre con mejoras en flujo de datos, interfaz adaptativa y rendimiento.",
-"category": "Serie Madre",
-"live_url": "https://gabrielgenri.github.io/madrev2/",
-"repo_url": "https://github.com/gabrielgenri/Madrev2",
-"stack": "Core v2 · Iteración",
-"primary_action": "live"
-},
-{
-"id": "mod-madre-v3",
-"title": "Madre v3",
-"description": "Evolución arquitectónica de tercera generación en desarrollo activo directamente en repositorio.",
-"category": "Serie Madre",
-"live_url": "https://gabrielgenri.github.io/Madrev3/",
-"repo_url": "https://github.com/gabrielgenri/Madrev3",
-"stack": "Repositorio · Core v3",
-"primary_action": "live"
-},
-{
-"id": "mod-escuchame",
-"title": "Escúchame",
-"description": "Herramienta web orientada a accesibilidad sonora, lectura asistida y síntesis de voz en navegador.",
-"category": "Utilidades & Audio",
-"live_url": "https://gabrielgenri.github.io/Escuchame/",
-"repo_url": "https://github.com/gabrielgenri/Escuchame",
-"stack": "Web Speech · Audio",
-"primary_action": "live"
-},
-{
-"id": "mod-rssv4",
-"title": "RSSv4",
-"description": "Agregador y lector táctico de fuentes RSS de cuarta versión para seguimiento informativo sin ruido.",
-"category": "Periodismo & Media",
-"live_url": "https://gabrielgenri.github.io/RSSv4/",
-"repo_url": "https://github.com/gabrielgenri/RSSv4",
-"stack": "Feeds · Parser XML/JSON",
-"primary_action": "live"
-},
-{
-"id": "mod-monitor",
-"title": "Monitor 1",
-"description": "Tablero de observación, métricas y seguimiento operativo de variables y fuentes en tiempo real.",
-"category": "Monitoreo & Datos",
-"live_url": "https://gabrielgenri.github.io/Monitor/",
-"repo_url": "https://github.com/gabrielgenri/Monitor",
-"stack": "Dashboard · Telemetría",
-"primary_action": "live"
-},
-{
-"id": "mod-ei-madre-v1",
-"title": "El Independiente — Madre v1",
-"description": "Integración editorial que acopla la identidad de El Independiente sobre el motor estructural Madre v1.",
-"category": "Periodismo & Media",
-"live_url": "https://gabrielgenri.github.io/El-Independiente-Madre-v1/",
-"repo_url": "https://github.com/gabrielgenri/El-Independiente-Madre-v1",
-"stack": "Integración · Editorial",
-"primary_action": "live"
-},
-{
-"id": "mod-1796160550956",
-"title": "Ecosistema Design",
-"description": "Prototipo de diseño y arquitectura visual para El Independiente sobre estructura Madre.",
-"category": "Periodismo & Media",
-"live_url": "https://gabrielgenri.github.io/elindependiente/madre/design.html",
-"repo_url": "",
-"stack": "Web · GitHub",
-"primary_action": "live"
-},
-{
-"id": "mod-1796160603982",
-"title": "Editor 1",
-"description": "Entorno de edición editorial integrado en el módulo Madre de El Independiente.",
-"category": "Ecosistema",
-"live_url": "https://gabrielgenri.github.io/elindependiente/madre/editor.html",
-"repo_url": "",
-"stack": "Web · GitHub",
-"primary_action": "live"
-},
-{
-"id": "mod-1796160668544",
-"title": "m",
-"description": "Desarrollo modular experimental y utilidades de arquitectura frontend.",
-"category": "Ecosistema",
-"live_url": "https://gabrielgenri.github.io/m/",
-"repo_url": "https://github.com/gabrielgenri/m",
-"stack": "TypeScript · GitHub",
-"primary_action": "live"
-},
-{
-"id": "mod-1796162043278",
-"title": "HELP",
-"description": "Documentación técnica y guía de referencia rápida del sistema Madre.",
-"category": "Ecosistema",
-"live_url": "https://gabrielgenri.github.io/madre/help/",
-"repo_url": "",
-"stack": "Web · GitHub",
-"primary_action": "live"
-},
-{
-"id": "mod-1796162165531",
-"title": "Code",
-"description": "Visor de código, fragmentos y estructura interna dentro de la documentación de Madre.",
-"category": "Ecosistema",
-"live_url": "https://gabrielgenri.github.io/madre/help/code.html",
-"repo_url": "",
-"stack": "Web · GitHub",
-"primary_action": "live"
-},
-{
-"id": "mod-1796162346352",
-"title": "Diseño",
-"description": "Sistema de diseño y maquetación visual de la segunda generación Madre v2.",
-"category": "Ecosistema",
-"live_url": "https://gabrielgenri.github.io/madrev2/diseno/design.html",
-"repo_url": "",
-"stack": "Web · GitHub",
-"primary_action": "live"
-},
-{
-"id": "mod-1796162428954",
-"title": "Editor 2",
-"description": "Segunda iteración del editor visual y de contenidos integrado en Madre v2.",
-"category": "Ecosistema",
-"live_url": "https://gabrielgenri.github.io/madrev2/diseno/editor.html",
-"repo_url": "",
-"stack": "Web · GitHub",
-"primary_action": "live"
-},
-{
-"id": "mod-1796162680938",
-"title": "Audio V5",
-"description": "Módulo de procesamiento y reproducción de audio versión 5 dentro de Madre v2.",
-"category": "Utilidades & Audio",
-"live_url": "https://gabrielgenri.github.io/madrev2/audio/audiov5.html",
-"repo_url": "",
-"stack": "Web · GitHub",
-"primary_action": "live"
-},
-{
-"id": "mod-1796162820798",
-"title": "Monitor 2",
-"description": "Panel secundario de monitoreo y telemetría integrado en la suite Madre v2.",
-"category": "Monitoreo & Datos",
-"live_url": "https://gabrielgenri.github.io/madrev2/monitor/index.html",
-"repo_url": "",
-"stack": "Web · GitHub",
-"primary_action": "live"
-}
+  {
+    "id": "mod-ecosistema",
+    "title": "Ecosistema",
+    "category": "Monitoreo & Datos",
+    "description": "Portal articulador y mapa interactivo de proyectos, plataformas editoriales y desarrollos tecnológicos.",
+    "live_url": "https://gabrielgenri.github.io/Ecosistema/",
+    "repo_url": "https://github.com/gabrielgenri/Ecosistema",
+    "stack": "Portal · Arquitectura Web",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-el-independiente",
+    "title": "El Independiente",
+    "description": "Edición digital, cobertura periodística y arquitectura de lectura enfocada en claridad editorial.",
+    "category": "Periodismo & Media",
+    "live_url": "https://gabrielgenri.github.io/elindependiente/",
+    "repo_url": "https://github.com/gabrielgenri/elindependiente",
+    "stack": "Editorial · Frontend",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-madre-v1",
+    "title": "Madre v1",
+    "description": "Primera iteración funcional del sistema base Madre: estructura modular y despliegue inicial.",
+    "category": "Serie Madre",
+    "live_url": "https://gabrielgenri.github.io/Madre/",
+    "repo_url": "https://github.com/gabrielgenri/Madre",
+    "stack": "Core v1 · Web App",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-madre-v2",
+    "title": "Madre v2",
+    "description": "Segunda generación de Madre con mejoras en flujo de datos, interfaz adaptativa y rendimiento.",
+    "category": "Serie Madre",
+    "live_url": "https://gabrielgenri.github.io/madrev2/",
+    "repo_url": "https://github.com/gabrielgenri/Madrev2",
+    "stack": "Core v2 · Iteración",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-madre-v3",
+    "title": "Madre v3",
+    "description": "Evolución arquitectónica de tercera generación en desarrollo activo directamente en repositorio.",
+    "category": "Serie Madre",
+    "live_url": "https://gabrielgenri.github.io/Madrev3/",
+    "repo_url": "https://github.com/gabrielgenri/Madrev3",
+    "stack": "Repositorio · Core v3",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-escuchame",
+    "title": "Escúchame",
+    "description": "Herramienta web orientada a accesibilidad sonora, lectura asistida y síntesis de voz en navegador.",
+    "category": "Utilidades & Audio",
+    "live_url": "https://gabrielgenri.github.io/Escuchame/",
+    "repo_url": "https://github.com/gabrielgenri/Escuchame",
+    "stack": "Web Speech · Audio",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-rssv4",
+    "title": "RSSv4",
+    "description": "Agregador y lector táctico de fuentes RSS de cuarta versión para seguimiento informativo sin ruido.",
+    "category": "Periodismo & Media",
+    "live_url": "https://gabrielgenri.github.io/RSSv4/",
+    "repo_url": "https://github.com/gabrielgenri/RSSv4",
+    "stack": "Feeds · Parser XML/JSON",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-monitor",
+    "title": "Monitor 1 deshuso",
+    "category": "Monitoreo & Datos",
+    "description": "Tablero de observación, métricas y seguimiento operativo de variables y fuentes en tiempo real.",
+    "live_url": "https://gabrielgenri.github.io/Monitor/",
+    "repo_url": "https://github.com/gabrielgenri/Monitor",
+    "stack": "Dashboard · Telemetría",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-ei-madre-v1",
+    "title": "El Independiente — Madre v1",
+    "description": "Integración editorial que acopla la identidad de El Independiente sobre el motor estructural Madre v1.",
+    "category": "Periodismo & Media",
+    "live_url": "https://gabrielgenri.github.io/El-Independiente-Madre-v1/",
+    "repo_url": "https://github.com/gabrielgenri/El-Independiente-Madre-v1",
+    "stack": "Integración · Editorial",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-1796160550956",
+    "title": "Ecosistema Design",
+    "description": "Prototipo de diseño y arquitectura visual para El Independiente sobre estructura Madre.",
+    "category": "Periodismo & Media",
+    "live_url": "https://gabrielgenri.github.io/elindependiente/madre/design.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-1796160603982",
+    "title": "Editor 1",
+    "description": "Entorno de edición editorial integrado en el módulo Madre de El Independiente.",
+    "category": "Ecosistema",
+    "live_url": "https://gabrielgenri.github.io/elindependiente/madre/editor.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-1796160668544",
+    "title": "m",
+    "category": "Ecosistema",
+    "description": "Centro de control y lanzador unificado gestionado sobre data/projects.json. Supervisión HTTP en vivo, ordenación modular, importación/exportación JSON y edición CRUD completa.",
+    "live_url": "https://gabrielgenri.github.io/m/",
+    "repo_url": "https://github.com/gabrielgenri/m",
+    "stack": "JS · CSS · GitHub",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-1796162043278",
+    "title": "HELP",
+    "description": "Documentación técnica y guía de referencia rápida del sistema Madre.",
+    "category": "Ecosistema",
+    "live_url": "https://gabrielgenri.github.io/madre/help/",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-1796162165531",
+    "title": "Code",
+    "description": "Visor de código, fragmentos y estructura interna dentro de la documentación de Madre.",
+    "category": "Ecosistema",
+    "live_url": "https://gabrielgenri.github.io/madre/help/code.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-1796162346352",
+    "title": "Diseño",
+    "description": "Sistema de diseño y maquetación visual de la segunda generación Madre v2.",
+    "category": "Ecosistema",
+    "live_url": "https://gabrielgenri.github.io/madrev2/diseno/design.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-1796162428954",
+    "title": "Editor 2",
+    "description": "Segunda iteración del editor visual y de contenidos integrado en Madre v2.",
+    "category": "Ecosistema",
+    "live_url": "https://gabrielgenri.github.io/madrev2/diseno/editor.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-1796162680938",
+    "title": "Audio V5",
+    "description": "Módulo de procesamiento y reproducción de audio versión 5 dentro de Madre v2.",
+    "category": "Utilidades & Audio",
+    "live_url": "https://gabrielgenri.github.io/madrev2/audio/audiov5.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-1796162820798",
+    "title": "Monitor 2",
+    "category": "Monitoreo & Datos",
+    "description": "Tablero de observación, métricas y seguimiento operativo de variables y fuentes en tiempo real. Panel secundario de monitoreo y telemetría integrado en la suite Madre v2.",
+    "live_url": "https://gabrielgenri.github.io/madrev2/monitor/index.html",
+    "repo_url": "https://github.com/gabrielgenri/madrev2/",
+    "stack": "Web · GitHub",
+    "primary_action": "live"
+  },
+  {
+    "id": "mod-1796165177928",
+    "title": "Plantilla 1",
+    "category": "Monitoreo & Datos",
+    "description": "https://gabrielgenri.github.io/m/css/plantilla1.html",
+    "live_url": "https://gabrielgenri.github.io/m/css/plantilla1.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796165259124",
+    "title": "Plantilla 2",
+    "category": "Monitoreo & Datos",
+    "description": "-landing-saas",
+    "live_url": "https://gabrielgenri.github.io/m/css/plantilla2.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796165360365",
+    "title": "Plantilla 3",
+    "category": "Monitoreo & Datos",
+    "description": "plantilla3 · App de herramienta",
+    "live_url": "https://gabrielgenri.github.io/m/css/plantilla3.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796455662203",
+    "title": "audioTTS",
+    "category": "Utilidades & Audio",
+    "description": "audioTTS",
+    "live_url": "https://gabrielgenri.github.io/m/audioTTS",
+    "repo_url": "https://github.com/gabrielgenri/m/audioTTS",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796455742399",
+    "title": "studio_ai_tts_voice_studio.html",
+    "category": "Ecosistema",
+    "description": "studio_ai_tts_voice_studio.html",
+    "live_url": "https://gabrielgenri.github.io/m/audioTTS/studio_ai_tts_voice_studio.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796455839250",
+    "title": "Nexus Developer Hub",
+    "category": "Ecosistema",
+    "description": "Nexus Developer Hub",
+    "live_url": "https://gabrielgenri.github.io/m/Nexus Developer Hub",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796455922955",
+    "title": "desarrollowebintegrado.html",
+    "category": "Ecosistema",
+    "description": "desarrollowebintegrado.html",
+    "live_url": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/desarrollowebintegrado.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796455990205",
+    "title": "PromptStudio.html",
+    "category": "Ecosistema",
+    "description": "PromptStudio.html",
+    "live_url": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/PromptStudio.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796456027167",
+    "title": "GEMS",
+    "category": "Ecosistema",
+    "description": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/gu_a_de_aplicaciones_conectadas_en_gemini.html",
+    "live_url": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/gu_a_de_aplicaciones_conectadas_en_gemini.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796456062223",
+    "title": "HUB",
+    "category": "Ecosistema",
+    "description": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/hub.html",
+    "live_url": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/hub.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796456100674",
+    "title": "inventario_de_desarrollos",
+    "category": "Ecosistema",
+    "description": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/inventario_de_desarrollos_web_spa.html",
+    "live_url": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/inventario_de_desarrollos_web_spa.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796456137032",
+    "title": "productivity_suite",
+    "category": "Ecosistema",
+    "description": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/nexus_ai_productivity_suite.html",
+    "live_url": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/nexus_ai_productivity_suite.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796456174787",
+    "title": "spa_v5",
+    "category": "Ecosistema",
+    "description": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/nexus_studio_ai_powered_spa_v5.html",
+    "live_url": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/nexus_studio_ai_powered_spa_v5.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796456213165",
+    "title": "nexus_studio_spa_v5",
+    "category": "Ecosistema",
+    "description": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/nexus_studio_spa_v5.html",
+    "live_url": "https://gabrielgenri.github.io/m/Nexus%20Developer%20Hub/nexus_studio_spa_v5.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796456265230",
+    "title": "Micro-Apps",
+    "category": "Ecosistema",
+    "description": "https://gabrielgenri.github.io/m/GeneradorMicro-Apps/",
+    "live_url": "https://gabrielgenri.github.io/m/GeneradorMicro-Apps/",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796456306311",
+    "title": "GeneradorMicro-Apps",
+    "category": "Ecosistema",
+    "description": "https://gabrielgenri.github.io/m/GeneradorMicro-Apps/MicroApps.html",
+    "live_url": "https://gabrielgenri.github.io/m/GeneradorMicro-Apps/MicroApps.html",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796456357977",
+    "title": "Workspace Hub",
+    "category": "Ecosistema",
+    "description": "https://gabrielgenri.github.io/m/Workspace%20Hub/",
+    "live_url": "https://gabrielgenri.github.io/m/Workspace%20Hub/",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1796456392874",
+    "title": "PromptMaster",
+    "category": "Ecosistema",
+    "description": "https://gabrielgenri.github.io/m/PromptMaster/",
+    "live_url": "https://gabrielgenri.github.io/m/PromptMaster/",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1797294298515",
+    "title": "RSSv4",
+    "category": "Monitoreo & Datos",
+    "description": "RSSv4",
+    "live_url": "https://gabrielgenri.github.io/RSSv4/",
+    "repo_url": "",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  },
+  {
+    "id": "mod-1797295971138",
+    "title": "Chepes",
+    "category": "Ecosistema",
+    "description": "Chepes",
+    "live_url": "https://gabrielgenri.github.io/chepes/",
+    "repo_url": "https://github.com/gabrielgenri/chepes",
+    "stack": "Web · GitHub",
+    "primary_action": "auto"
+  }
 ]
