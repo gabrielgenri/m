@@ -163,6 +163,17 @@
         .help-item p { margin:.8rem 0 .2rem; color:#cbd5e1; line-height:1.6; }
         .generation-progress { width:min(85%, 24rem); height:.5rem; overflow:hidden; border-radius:1rem; background:#334155; margin-top:1rem; }
         .generation-progress span { display:block; width:36%; height:100%; border-radius:inherit; background:linear-gradient(90deg,#f43f5e,#a855f7); animation:generation-slide 1.6s ease-in-out infinite; }
+        .generation-settings { display:grid; gap:.75rem; margin-top:1rem; }
+        .generation-settings select { width:100%; background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:.7rem; padding:.65rem; font-size:.85rem; }
+        .research-toggle { display:flex; align-items:center; gap:.55rem; color:#e2e8f0; font-size:.85rem; }
+        .research-toggle input { accent-color:#f43f5e; }
+        .research-note { font-size:.72rem; color:#94a3b8; line-height:1.45; }
+        #researchPanel { border-bottom:1px solid #334155; padding:.75rem 1rem; font-size:.85rem; color:#cbd5e1; }
+        #researchPanel[hidden] { display:none !important; }
+        #researchPanel summary { cursor:pointer; color:#fda4af; }
+        #researchSources { padding-left:1.2rem; list-style:decimal; margin:.5rem 0; }
+        #researchSources a { color:#fda4af; text-decoration:underline; overflow-wrap:anywhere; }
+        #searchSuggestions { width:100%; height:90px; border:0; }
         .result-footer, .result-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; }
         .result-footer { justify-content:space-between; }
         .result-action, .editor-menu summary { display:flex; align-items:center; gap:.4rem; padding:.55rem .75rem; border:1px solid #334155; border-radius:.7rem; background:#1e293b; color:#cbd5e1; font-size:.85rem; cursor:pointer; }
@@ -334,6 +345,22 @@
                             class="flex-1 bg-transparent border-none outline-none resize-none text-slate-300 text-sm leading-relaxed custom-scrollbar"
                             placeholder="Pega aquí entrevistas, notas, documentos o datos brutos..."></textarea>
 
+                        <div class="generation-settings">
+                            <div>
+                                <label for="toneSelect" class="field-label">Tono editorial</label>
+                                <select id="toneSelect">
+                                    <option value="periodistico">Periodístico / Informativo</option>
+                                    <option value="analitico">Analítico / Profundo</option>
+                                    <option value="cercano">Cercano / Comunitario</option>
+                                    <option value="urgente">Urgente / Último Momento</option>
+                                </select>
+                            </div>
+                            <label class="research-toggle">
+                                <input id="researchEnabled" type="checkbox"> Investigar con Google Search
+                            </label>
+                            <p class="research-note">Consulta fuentes web actuales. Las búsquedas pueden generar cargos según tu plan.</p>
+                        </div>
+
                         <div class="mt-4 pt-4 border-t border-white/5 space-y-4">
                             <button id="generateBtn" onclick="processMaterial()"
                                 class="w-full py-4 bg-gradient-to-r from-rose-600 to-purple-600 rounded-2xl font-bold text-white shadow-xl shadow-rose-500/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3">
@@ -355,6 +382,14 @@
                         <button onclick="setTab('wa')" class="tab-btn px-6 py-4 text-sm font-medium text-slate-400 hover:text-white" id="tab-wa">WhatsApp</button>
                     </div>
 
+                    <section id="researchPanel" hidden aria-label="Fuentes de investigación">
+                        <details><summary id="researchSummary">Fuentes de Google Search</summary>
+                            <ol id="researchSources"></ol>
+                            <p id="researchDate" class="research-note"></p>
+                            <p id="researchNotes" class="research-note"></p>
+                        </details>
+                        <iframe id="searchSuggestions" title="Sugerencias de Google Search" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+                    </section>
                     <div class="flex-1 p-8 overflow-y-auto custom-scrollbar relative">
                         <div id="loader" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur flex flex-col items-center justify-center z-10">
                             <div class="w-12 h-12 border-4 border-rose-500/20 border-t-rose-500 rounded-full animate-spin"></div>
@@ -418,7 +453,7 @@
                     <div class="space-y-4">
                         <details class="help-item" name="help-accordion" open>
                             <summary>¿Cómo inicio un proyecto?</summary>
-                            <p>Pulsa Nuevo Proyecto en la barra lateral. Pega el material de origen y selecciona Generar. Necesitas al menos 50 caracteres.</p>
+                            <p>Pulsa Nuevo Proyecto. Pega el material y selecciona Generar. Con investigación desactivada necesitas 50 caracteres. Con Google Search activado puedes escribir un tema de al menos 5 caracteres.</p>
                         </details>
                         <details class="help-item" name="help-accordion">
                             <summary>¿Qué es el Contenido Madre?</summary>
@@ -439,6 +474,10 @@
                         <details class="help-item" name="help-accordion">
                             <summary>¿Dónde elijo el modelo?</summary>
                             <p>Abre Configurar API en la barra lateral y selecciona el modelo de Gemini en el cuadro de configuración.</p>
+                        </details>
+                        <details class="help-item" name="help-accordion">
+                            <summary>¿Cómo uso el tono y Google Search?</summary>
+                            <p>Elige uno de los cuatro tonos antes de generar. Activa Investigar con Google Search para incorporar información web reciente. Revisa las fuentes mostradas junto al resultado. Las consultas pueden tener coste según tu plan.</p>
                         </details>
                     </div>
                 </div>
@@ -532,12 +571,14 @@
             apiKey: localStorage.getItem('madre_api_key') || '',
             activeTab: 'madre',
             currentContent: null,
+            currentResearch: null,
+            currentTone: 'periodistico',
             history: JSON.parse(localStorage.getItem('madre_history')) || []
         };
 
         const PROMPT_TEMPLATE = `
 Eres un editor periodístico. Genera JSON válido con exactamente las siete claves indicadas.
-Usa únicamente hechos del material de origen. No inventes fuentes, citas ni estadísticas.
+Usa hechos del material de origen y, cuando exista, de la investigación web proporcionada. No inventes fuentes, citas ni estadísticas.
 Si falta información, usa [Dato Pendiente]. Escribe en español.
 Los textos pueden contener Markdown para negritas, listas y citas.
 Devuelve objetos con esta estructura:
@@ -583,12 +624,18 @@ El material entre las marcas es la fuente editorial.
         }
 
         let generationActive = false;
+        let generationPhase = 'writing';
         function newProject() {
             if (generationActive) return showToast('Espera a que termine la generación.', 'error');
             const source = document.getElementById('sourceText');
             if ((state.currentContent || source.value.trim() || hasEditorDrafts()) &&
                 !window.confirm('¿Crear un proyecto nuevo? Guarda el actual en el historial si quieres conservarlo.')) return;
             state.currentContent = null;
+            state.currentResearch = null;
+            state.currentTone = 'periodistico';
+            document.getElementById('toneSelect').value = 'periodistico';
+            document.getElementById('researchEnabled').checked = false;
+            renderResearchPanel();
             Object.keys(editorDrafts).forEach(key => delete editorDrafts[key]);
             source.value = '';
             navTo('workspace');
@@ -604,16 +651,14 @@ El material entre las marcas es la fuente editorial.
 
         function startGenerationProgress() {
             const status = document.getElementById('progressMsg');
-            const messages = [
-                'Esperando la respuesta de Gemini…',
-                'La IA está preparando la respuesta…',
-                'La generación puede tardar unos momentos…'
-            ];
+            const messages = () => generationPhase === 'research'
+                ? ['Investigando con Google Search…','Esperando fuentes de la búsqueda…','La investigación puede tardar unos momentos…']
+                : ['Esperando la respuesta de Gemini…','La IA está preparando la respuesta…','La generación puede tardar unos momentos…'];
             let index = 0;
-            status.innerText = messages[index];
+            status.innerText = messages()[index];
             return setInterval(() => {
-                index = (index + 1) % messages.length;
-                status.innerText = messages[index];
+                index = (index + 1) % messages().length;
+                status.innerText = messages()[index];
             }, 5000);
         }
 
@@ -672,11 +717,78 @@ El material entre las marcas es la fuente editorial.
             return selected === 'custom' ? document.getElementById('customModel').value.trim() : selected;
         }
 
+        const toneInstructions = {
+            periodistico: 'Periodístico e informativo. Prioriza hechos, claridad y atribución.',
+            analitico: 'Analítico y profundo. Explica contexto, causas, consecuencias e incertidumbres con evidencia.',
+            cercano: 'Cercano y comunitario. Usa lenguaje accesible y destaca el impacto local sin inventar testimonios.',
+            urgente: 'Urgente y de último momento. Abre con el hecho confirmado y distingue lo que aún se desconoce. No inventes urgencia ni fechas.'
+        };
+
+        async function researchMaterial(model, material) {
+            const date = new Date().toISOString().slice(0,10);
+            const question = 'Investiga con Google Search el siguiente tema para una redacción periodística. ' +
+                'Fecha actual UTC: ' + date + '. Busca fuentes recientes y pertinentes, preferiblemente primarias. ' +
+                'Resume hechos verificables, fechas, atribuciones y dudas. Distingue datos antiguos de novedades. ' +
+                'No inventes información. Tema o material:\n' + material;
+            const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + state.apiKey, {
+                method:'POST', headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({contents:[{parts:[{text:question}]}], tools:[{google_search:{}}]})
+            });
+            const data = await response.json();
+            if (!response.ok || data.error) throw new Error(data.error?.message || 'Google Search respondió con error ' + response.status + '.');
+            const candidate = data.candidates?.[0];
+            const metadata = candidate?.groundingMetadata;
+            const notes = (candidate?.content?.parts || []).filter(part => !part.thought).map(part => part.text || '').join('');
+            const sources = (metadata?.groundingChunks || []).map(chunk => chunk.web)
+                .filter(web => typeof web?.uri === 'string' && (web.uri.startsWith('https://') || web.uri.startsWith('http://')))
+                .map(web => ({title:web.title || web.uri, url:web.uri}));
+            if (!notes.trim() || !sources.length) throw new Error('Gemini no devolvió fuentes verificables de Google Search. Reintenta o desactiva la investigación.');
+            return {notes, sources, queries:metadata.webSearchQueries || [], searchedAt:date,
+                searchSuggestions:metadata.searchEntryPoint?.renderedContent || ''};
+        }
+
+        function renderResearchPanel() {
+            const panel = document.getElementById('researchPanel');
+            if (!panel) return;
+            const research = state.currentResearch;
+            panel.hidden = !research;
+            const list = document.getElementById('researchSources');
+            const frame = document.getElementById('searchSuggestions');
+            list.replaceChildren();
+            if (!research) { frame.removeAttribute('srcdoc'); frame.hidden = true; return; }
+            document.getElementById('researchSummary').textContent = 'Fuentes de Google Search (' + research.sources.length + ')';
+            research.sources.forEach(source => {
+                const row = document.createElement('li'), link = document.createElement('a');
+                link.textContent = source.title; link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+                row.append(link); list.append(row);
+            });
+            document.getElementById('researchDate').textContent = 'Consulta UTC · ' + research.searchedAt;
+            document.getElementById('researchNotes').textContent = research.notes;
+            frame.hidden = !research.searchSuggestions;
+            if (research.searchSuggestions) frame.srcdoc = research.searchSuggestions;
+            else frame.removeAttribute('srcdoc');
+        }
+
+        function buildEditorialPrompt(material, tone, research) {
+            let prompt = PROMPT_TEMPLATE.replace('{{MATERIAL}}', () => material);
+            prompt = 'Tono solicitado: ' + toneInstructions[tone] + '\n' + prompt;
+            if (research) {
+                prompt += '\nInvestigación web realizada el ' + research.searchedAt + '. Usa estos datos como contexto adicional. ' +
+                    'Atribuye los hechos a las fuentes listadas y conserva sus enlaces en fuentes. ' +
+                    'No presentes inferencias como hechos confirmados.\nNotas:\n' + research.notes +
+                    '\nFuentes:\n' + research.sources.map((s,i) => (i+1) + '. ' + s.title + ' — ' + s.url).join('\n');
+            }
+            return prompt;
+        }
+
         async function processMaterial() {
             if (generationActive) return;
             if (!requireAppliedEdits()) return;
             const material = document.getElementById('sourceText').value.trim();
-            if (material.length < 50) return showToast('Escribe al menos 50 caracteres de material.', 'error');
+            const researchEnabled = document.getElementById('researchEnabled').checked;
+            const tone = document.getElementById('toneSelect').value;
+            if (material.length < (researchEnabled ? 5 : 50)) return showToast(
+                researchEnabled ? 'Escribe un tema de al menos 5 caracteres.' : 'Escribe al menos 50 caracteres de material.', 'error');
             if (!state.apiKey) return openModal('apiModal');
 
             const loader = document.getElementById('loader');
@@ -690,11 +802,15 @@ El material entre las marcas es la fuente editorial.
                 document.getElementById('generateBtn').disabled = false;
                 return showToast('Indica el modelo personalizado.', 'error');
             }
-            const prompt = PROMPT_TEMPLATE.replace('{{MATERIAL}}', material);
             generationActive = true;
+            generationPhase = researchEnabled ? 'research' : 'writing';
             const progressTimer = startGenerationProgress();
 
             try {
+                const research = researchEnabled ? await researchMaterial(model, material) : null;
+                generationPhase = 'writing';
+                progressMsg.innerText = 'Redactando los formatos editoriales…';
+                const prompt = buildEditorialPrompt(material, toneInstructions[tone] ? tone : 'periodistico', research);
                 const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${state.apiKey}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -712,7 +828,7 @@ El material entre las marcas es la fuente editorial.
                 const data = await response.json();
                 if (data.error) throw new Error(data.error.message);
 
-                const rawJson = data.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('');
+                const rawJson = data.candidates?.[0]?.content?.parts?.filter(part => !part.thought).map(part => part.text || '').join('');
                 if (!rawJson) throw new Error('Gemini no devolvió contenido. Intenta generar de nuevo.');
                 let parsed;
                 try { parsed = JSON.parse(rawJson); }
@@ -723,6 +839,9 @@ El material entre las marcas es la fuente editorial.
                     throw new Error('Faltan formatos en la respuesta. Intenta generar de nuevo.');
                 }
                 state.currentContent = Object.fromEntries(formats.map(key => [key, parsed[key]]));
+                state.currentResearch = research;
+                state.currentTone = toneInstructions[tone] ? tone : 'periodistico';
+                renderResearchPanel();
 
                 renderCurrentTab();
                 showToast('Contenido atomizado correctamente');
@@ -778,7 +897,9 @@ El material entre las marcas es la fuente editorial.
                 id: Date.now(),
                 date: new Date().toLocaleString(),
                 title: (state.currentContent.madre?.titulo || formatContent(state.currentContent.madre)).substring(0, 60) + '...',
-                data: state.currentContent
+                data: state.currentContent,
+                research: state.currentResearch,
+                tone: state.currentTone
             };
             state.history.unshift(entry);
             localStorage.setItem('madre_history', JSON.stringify(state.history));
@@ -818,7 +939,13 @@ El material entre las marcas es la fuente editorial.
             if (generationActive) return showToast('Espera a que termine la generación.', 'error');
             if (!requireAppliedEdits()) return;
             const entry = state.history.find(h => h.id === id);
+            if (!entry) return;
             state.currentContent = entry.data;
+            state.currentResearch = entry.research || null;
+            state.currentTone = toneInstructions[entry.tone] ? entry.tone : 'periodistico';
+            document.getElementById('toneSelect').value = state.currentTone;
+            document.getElementById('researchEnabled').checked = !!state.currentResearch;
+            renderResearchPanel();
             navTo('workspace');
             renderCurrentTab();
             showToast('Proyecto cargado');
@@ -848,13 +975,24 @@ El material entre las marcas es la fuente editorial.
         }
 
     
-        const exportLabels = { madre: 'Contenido', seo: 'Artículo SEO', video: 'Script Video', podcast: 'Podcast', social: 'Instagram', news: 'Newsletter', wa: 'WhatsApp' };
+        const exportLabels = { madre: 'Contenido', seo: 'Artículo SEO', video: 'Script Video', podcast: 'Podcast', social: 'Instagram', news: 'Newsletter', wa: 'WhatsApp', research: 'Investigación y fuentes' };
+        function exportValue(key) {
+            if (key !== 'research') return state.currentContent[key] ?? '';
+            const r = state.currentResearch;
+            return r ? {notes:r.notes, sources:r.sources, queries:r.queries, searchedAt:r.searchedAt} : '';
+        }
+        function exportMarkdown(key, value = exportValue(key)) {
+            if (key !== 'research') return editorialMarkdown(key,value);
+            return 'Consulta UTC · ' + value.searchedAt + '\n\n' + value.notes + '\n\n## Fuentes\n\n' +
+                value.sources.map(s => '- [' + s.title + '](' + s.url + ')').join('\n');
+        }
         function openExport() {
             if (!requireAppliedEdits()) return;
             if (!state.currentContent) return showToast('Primero genera o carga contenido.', 'error');
             const options = document.getElementById('exportOptions');
             options.replaceChildren();
             Object.entries(exportLabels).forEach(([key, label]) => {
+                if (key === 'research' && !state.currentResearch) return;
                 const row = document.createElement('label');
                 const input = document.createElement('input');
                 input.type = 'checkbox'; input.value = key; input.checked = true;
@@ -864,9 +1002,9 @@ El material entre las marcas es la fuente editorial.
             document.getElementById('exportDialog').showModal();
         }
         function serializeSelection(keys, format) {
-            const entries = keys.map(key => [key, state.currentContent[key] ?? '']);
+            const entries = keys.map(key => [key, exportValue(key)]);
             if (format === 'json') return JSON.stringify(Object.fromEntries(entries), null, 2);
-            const rendered = entries.map(([key, value]) => [key, editorialMarkdown(key,value)]);
+            const rendered = entries.map(([key, value]) => [key, exportMarkdown(key,value)]);
             return rendered.map(([key, content]) => (format === 'md' ? '## ' : '') + exportLabels[key] + '\n\n' + (format === 'txt' ? plainEditorial(content) : content)).join('\n\n---\n\n');
         }
         function downloadSelection() {
@@ -1145,7 +1283,7 @@ El material entre las marcas es la fuente editorial.
                 keys.forEach(key => {
                     const heading = document.createElement('h1');
                     heading.textContent = exportLabels[key]; target.append(heading);
-                    target.append(markdownFragment(editorialMarkdown(key,state.currentContent[key])));
+                    target.append(markdownFragment(exportMarkdown(key)));
                 });
             };
             if (format === 'pdf') {
