@@ -1051,7 +1051,7 @@
         ttsInput.addEventListener('input', () => {
             const count = ttsInput.value.length;
             charCounter.textContent = `${count} / 500 car.`;
-            if (count > 500) {
+            if (count > 5000) {
                 charCounter.style.color = 'var(--accent-pink)';
             } else {
                 charCounter.style.color = 'var(--text-muted)';
