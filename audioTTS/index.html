@@ -852,7 +852,7 @@
                     <div class="form-group">
                         <div class="form-label">
                             <span>Texto de Entrada</span>
-                            <span id="charCounter">0 / 500 car.</span>
+                            <span id="charCounter">0 / 5000 car.</span>
                         </div>
                         <textarea class="tts-textarea" id="ttsInput" placeholder="Introduce el texto aquí para sintetizar voz con modulación de emociones...">Bienvenido a VocalPulse AI. Tu plataforma de generación de voz con inteligencia artificial multilingüe.</textarea>
                     </div>
@@ -1050,7 +1050,7 @@
         // Character counter
         ttsInput.addEventListener('input', () => {
             const count = ttsInput.value.length;
-            charCounter.textContent = `${count} / 500 car.`;
+            charCounter.textContent = `${count} / 5000 car.`;
             if (count > 5000) {
                 charCounter.style.color = 'var(--accent-pink)';
             } else {
@@ -1058,7 +1058,7 @@
             }
         });
         // Initial call
-        charCounter.textContent = `${ttsInput.value.length} / 500 car.`;
+        charCounter.textContent = `${ttsInput.value.length} / 5000 car.`;
 
         speedRange.addEventListener('input', (e) => {
             speedVal.textContent = parseFloat(e.target.value).toFixed(1) + 'x';
